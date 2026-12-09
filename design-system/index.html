@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>App Dock Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#f6f3ec;--wall-2:#ece7dc;--frame:#fff;--ink:#111110;--ink-2:#4a4a46;--ink-3:#66655f;--rule:#e0dbd0;--red:#d7261e;--red-ink:#fff;
+  --f-display:"Instrument Serif",Georgia,serif;--f-ui:"Inter Tight",system-ui,sans-serif;--f-label:"IBM Plex Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:64px;--s8:96px;
+  --r-frame:2px;--r-icon:22%;--r-pill:999px;
+  --sh-frame:0 0 0 1px rgb(17 17 16 / .06),0 30px 60px -30px rgb(17 17 16 / .25);
+  --ease-out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
+  --speed:1;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--wall);color:var(--ink);font:17px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--s5)}
+.concept{background:var(--ink);color:var(--wall);font:500 13px/1.45 var(--f-label);padding:var(--s2) var(--s5);text-align:center}
+header.top{padding:var(--s7) 0 var(--s6);border-bottom:1px solid var(--rule)}
+h1{font:400 clamp(52px,9vw,112px)/.98 var(--f-display);letter-spacing:-.01em}
+h1 em{font-style:italic}
+.lede{color:var(--ink-2);max-width:52ch;margin-top:var(--s4)}
+section{padding:var(--s7) 0;border-bottom:1px solid var(--rule)}
+.sec-h{display:flex;gap:var(--s4);align-items:baseline;margin-bottom:var(--s5)}
+.num{font:500 13px/1.45 var(--f-label);color:var(--ink-3)}
+h2{font:400 clamp(40px,5vw,72px)/1 var(--f-display)}
+h3{font:600 13px/1.45 var(--f-label);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin:var(--s5) 0 var(--s3)}
+.label{font:500 13px/1.45 var(--f-label);color:var(--ink-3)}
+/* swatches */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--s4)}
+.sw{background:var(--frame);box-shadow:var(--sh-frame);border-radius:var(--r-frame)}
+.sw i{display:block;height:88px;border-bottom:1px solid var(--rule)}
+.sw div{padding:var(--s3)}
+.sw b{display:block;font:600 15px/1.3 var(--f-ui)}
+.sw span{font:400 13px/1.45 var(--f-label);color:var(--ink-3)}
+/* type */
+.type-row{display:grid;grid-template-columns:200px 1fr;gap:var(--s5);padding:var(--s5) 0;border-top:1px solid var(--rule);align-items:baseline}
+.type-row .spec{font:400 13px/1.6 var(--f-label);color:var(--ink-3)}
+.t-hero{font:400 136px/.98 var(--f-display)}
+.t-sec{font:400 72px/1 var(--f-display)}
+.t-title{font:italic 400 26px/1.15 var(--f-display)}
+.t-body{font:400 17px/1.6 var(--f-ui)}
+.t-app{font:500 13px/1.3 var(--f-ui)}
+.t-label{font:500 13px/1.45 var(--f-label);text-transform:uppercase;letter-spacing:.06em}
+/* components */
+.comp{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s5)}
+.cell{background:var(--wall-2);padding:var(--s5);border-radius:var(--r-frame);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
+.btn{font:600 15px/1 var(--f-ui);border:0;border-radius:var(--r-pill);padding:14px 22px;min-height:44px;cursor:pointer;background:var(--red);color:var(--red-ink);transition:transform calc(.2s*var(--speed)) var(--ease-out),background calc(.2s*var(--speed))}
+.btn:hover,.btn.is-hover{background:#b81f18}
+.btn:active,.btn.is-press{transform:scale(.97)}
+.btn:focus-visible,.btn.is-focus{outline:2px solid var(--ink);outline-offset:3px}
+.btn[disabled]{background:var(--rule);color:var(--ink-3);cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover,.btn.ghost.is-hover{background:var(--frame)}
+.react{display:flex;gap:var(--s2);flex-wrap:wrap}
+.chip{font:500 14px/1 var(--f-ui);background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-pill);padding:10px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* dock frame */
+.frame{position:relative;background:var(--frame);box-shadow:var(--sh-frame);border-radius:var(--r-frame);padding:var(--s5);width:100%;max-width:420px;transition:transform calc(.5s*var(--speed)) var(--ease-out),box-shadow calc(.5s*var(--speed)) var(--ease-out)}
+.frame:hover,.frame.is-hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgb(17 17 16 / .06),0 40px 70px -30px rgb(17 17 16 / .32)}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.app{text-align:center;font:500 13px/1.3 var(--f-ui);color:var(--ink-2)}
+.app i{display:block;aspect-ratio:1;border-radius:var(--r-icon);margin-bottom:6px;position:relative}
+.app i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
+.wl{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule)}
+.wl em{display:block;font:italic 400 26px/1.15 var(--f-display)}
+.wl span{font:400 13px/1.45 var(--f-label);color:var(--ink-3)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);vertical-align:1px;margin-right:4px}
+.sold{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:var(--red);box-shadow:0 2px 6px rgb(0 0 0 / .2)}
+.pin{position:absolute;right:-12px;bottom:-22px;transform:rotate(-3deg);background:#fffdf7;box-shadow:0 6px 16px -6px rgb(17 17 16 / .3);padding:var(--s2) var(--s3);font:italic 400 17px/1.25 var(--f-display);max-width:210px}
+.tag{font:500 13px/1.45 var(--f-label);background:var(--ink);color:var(--wall);padding:2px 8px;border-radius:var(--r-frame)}
+.guess{font:500 13px/1.3 var(--f-ui);color:var(--ink);background:#fff4d6;border-radius:var(--r-pill);padding:2px 8px;display:inline-block;margin-top:2px}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--s6) var(--s5)}
+.state-grid figure{display:flex;flex-direction:column;gap:var(--s3)}
+.hidden-dock{filter:blur(10px) grayscale(1);opacity:.5}
+/* battle */
+.vbar{height:10px;background:var(--wall-2);border-radius:var(--r-pill);overflow:hidden;width:100%}
+.vbar i{display:block;height:100%;width:0;background:var(--red);border-radius:inherit}
+/* motion */
+.controls{display:flex;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s5);align-items:center}
+.controls label{font:500 15px/1 var(--f-ui);display:flex;gap:var(--s2);align-items:center;min-height:44px}
+.stage{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--s5)}
+.stage .cell{min-height:220px;justify-content:space-between}
+.demo{width:100%;display:grid;place-items:center;min-height:110px;position:relative}
+.m-name{font:600 15px/1.3 var(--f-ui)}
+.m-spec{font:400 13px/1.45 var(--f-label);color:var(--ink-3)}
+.mini{width:64px;height:64px;border-radius:var(--r-icon)}
+.play .m-settle .mini{animation:settle calc(.6s*var(--speed)) var(--spring) both}
+.play .m-sold .sold{animation:sold calc(.35s*var(--speed)) var(--spring) both}
+.play .m-pin .pin{animation:swing calc(.6s*var(--speed)) var(--spring) both}
+.play .m-bar .vbar i{animation:fill calc(.6s*var(--speed)) var(--ease-out) both}
+.play .m-shake .q{animation:shake calc(.4s*var(--speed)) ease-in-out both}
+.m-bar .vbar i{width:64%}
+@keyframes settle{from{transform:translateY(-24px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes sold{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes swing{from{transform:rotate(-14deg) translateY(-10px);opacity:0}to{transform:rotate(-3deg);opacity:1}}
+@keyframes fill{from{width:0}to{width:64%}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti b{position:absolute;left:50%;top:50%;width:6px;height:10px;opacity:0}
+.play .m-conf .confetti b{animation:pop calc(1s*var(--speed)) var(--ease-out) both}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(320deg)}}
+.reduced .play *{animation:none!important}
+.reduced .m-conf .confetti{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.budget{width:100%;border-collapse:collapse;margin-top:var(--s5);font-size:15px}
+.budget td,.budget th{text-align:left;padding:var(--s2) var(--s3);border-top:1px solid var(--rule)}
+.budget th{font:500 13px/1.45 var(--f-label);color:var(--ink-3)}
+footer{padding:var(--s6) 0 var(--s7);color:var(--ink-3);font-size:15px}
+@media (max-width:720px){
+  .wrap{padding:0 var(--s4)}
+  section{padding:var(--s6) 0}
+  .type-row{grid-template-columns:1fr;gap:var(--s2)}
+  .t-hero{font-size:52px;line-height:1}
+  .t-sec{font-size:40px;line-height:1.05}
+  .t-title,.wl em{font-size:22px;line-height:1.2}
+  .t-app{font-size:12px}
+  .frame{padding:var(--s4)}
+  .state-grid{grid-template-columns:1fr}
+  .pin{right:-4px}
+  .budget{font-size:14px}
+}
+</style></head>
+<body>
+<div class="concept">Concept preview · Design system v1 · not a live site</div>
+<div class="wrap">
+<header class="top">
+  <p class="label">What’s on your App Dock? · Direction B, Gallery Wall</p>
+  <h1 style="margin-top:12px">The house <em>style.</em></h1>
+  <p class="lede">Every token, type step, component state and motion in the gallery. The page stays calm; the app icons supply the colour. Example docks are labelled “Example”.</p>
+</header>
+
+<section id="color"><div class="sec-h"><span class="num">01</span><h2>Colour</h2></div>
+  <h3>Surfaces</h3>
+  <div class="sw-grid">
+    <div class="sw"><i style="background:var(--wall)"></i><div><b>Wall</b><span>--wall · #f6f3ec</span></div></div>
+    <div class="sw"><i style="background:var(--wall-2)"></i><div><b>Wall, deeper</b><span>--wall-2 · #ece7dc</span></div></div>
+    <div class="sw"><i style="background:var(--frame)"></i><div><b>Frame</b><span>--frame · #ffffff</span></div></div>
+    <div class="sw"><i style="background:var(--rule)"></i><div><b>Rule</b><span>--rule · #e0dbd0</span></div></div>
+  </div>
+  <h3>Ink</h3>
+  <div class="sw-grid">
+    <div class="sw"><i style="background:var(--ink)"></i><div><b>Ink</b><span>--ink · #111110 · 17.4:1</span></div></div>
+    <div class="sw"><i style="background:var(--ink-2)"></i><div><b>Ink, secondary</b><span>--ink-2 · #4a4a46 · 8.4:1</span></div></div>
+    <div class="sw"><i style="background:var(--ink-3)"></i><div><b>Ink, labels</b><span>--ink-3 · #66655f · 5.3:1</span></div></div>
+  </div>
+  <h3>Accent (buttons, dots, “vs.” only)</h3>
+  <div class="sw-grid">
+    <div class="sw"><i style="background:var(--red)"></i><div><b>Red dot</b><span>--red · #d7261e · 4.9:1 with white</span></div></div>
+  </div>
+  <p class="label" style="margin-top:16px">Contrast ratios are against --wall; red is measured with white text on it.</p>
+</section>
+
+<section id="type"><div class="sec-h"><span class="num">02</span><h2>Type</h2></div>
+  <div class="type-row"><div class="spec">Hero · Instrument Serif 400<br>Desktop 136 / 0.98<br>Phone 52 / 1.0</div><p class="t-hero">Your dock.</p></div>
+  <div class="type-row"><div class="spec">Section · Instrument Serif 400<br>Desktop 72 / 1.0<br>Phone 40 / 1.05</div><p class="t-sec">Two docks. One wall.</p></div>
+  <div class="type-row"><div class="spec">Dock title · Serif italic<br>Desktop 26 / 1.15<br>Phone 22 / 1.2</div><p class="t-title">Study in Lanyard</p></div>
+  <div class="type-row"><div class="spec">Body · Inter Tight 400<br>17 / 1.6 on both</div><p class="t-body">Four apps, hung on the wall for the internet to judge. Post yours, then critique everyone else’s.</p></div>
+  <div class="type-row"><div class="spec">App name · Inter Tight 500<br>Desktop 13 / 1.3<br>Phone 12 / 1.3</div><p class="t-app">Spotify · Messages · Notes</p></div>
+  <div class="type-row"><div class="spec">Label · IBM Plex Mono 500<br>13 / 1.45 caps, never smaller</div><p class="t-label">@sam · iPhone · 26 Nov</p></div>
+</section>
+
+<section id="space"><div class="sec-h"><span class="num">03</span><h2>Space &amp; shape</h2></div>
+  <p class="label">Steps: 4 · 8 · 12 · 16 · 24 · 40 · 64 · 96 &nbsp;·&nbsp; Frames 2px radius · Icons 22% · Buttons pill · Tap targets 44px or more</p>
+  <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin-top:16px">
+    <i style="width:4px;height:4px;background:var(--ink)"></i><i style="width:8px;height:8px;background:var(--ink)"></i><i style="width:12px;height:12px;background:var(--ink)"></i><i style="width:16px;height:16px;background:var(--ink)"></i><i style="width:24px;height:24px;background:var(--ink)"></i><i style="width:40px;height:40px;background:var(--ink)"></i><i style="width:64px;height:64px;background:var(--ink)"></i><i style="width:96px;height:96px;background:var(--ink)"></i>
+  </div>
+</section>
+
+<section id="controls"><div class="sec-h"><span class="num">04</span><h2>Controls</h2></div>
+  <div class="comp">
+    <div class="cell"><span class="label">Primary · default</span><button class="btn">Post your dock</button></div>
+    <div class="cell"><span class="label">Primary · hover</span><button class="btn is-hover">Post your dock</button></div>
+    <div class="cell"><span class="label">Primary · pressed</span><button class="btn is-press">Post your dock</button></div>
+    <div class="cell"><span class="label">Primary · focus</span><button class="btn is-focus">Post your dock</button></div>
+    <div class="cell"><span class="label">Primary · disabled</span><button class="btn" disabled>Hang it</button></div>
+    <div class="cell"><span class="label">Secondary · default / hover</span><div class="react"><button class="btn ghost">Start judging</button><button class="btn ghost is-hover">Start judging</button></div></div>
+    <div class="cell"><span class="label">Quick rate · none / chosen</span><div class="react"><button class="chip" aria-pressed="false">Mid 😐</button><button class="chip" aria-pressed="true">Roast 💀</button><button class="chip" aria-pressed="false">Love 🔥</button></div></div>
+    <div class="cell"><span class="label">Battle vote bar</span><div class="vbar"><i style="width:64%"></i></div><span class="label">You sided with 64% of the gallery.</span></div>
+  </div>
+</section>
+
+<section id="frame"><div class="sec-h"><span class="num">05</span><h2>The dock frame</h2></div>
+  <p class="lede" style="margin-bottom:32px">Coloured squares stand in for the real icons, which are cut from each person’s own screenshot. Every app name is real text.</p>
+  <div class="state-grid">
+    <figure><span class="label">Default · Example</span>
+      <div class="frame"><div class="icons"><div class="app"><i style="background:#1f6feb"></i>Outlook</div><div class="app"><i style="background:#4a154b"></i>Slack</div><div class="app"><i style="background:#0a66c2"></i>LinkedIn</div><div class="app"><i style="background:#5b5fc7"></i>Teams</div></div>
+      <div class="wl"><em>Study in Lanyard</em><span>@sam · Galaxy · <b class="dot"></b>2.3 / 10</span></div></div></figure>
+    <figure><span class="label">Hover (lifts 6px)</span>
+      <div class="frame is-hover"><div class="icons"><div class="app"><i style="background:#34c759"></i>Messages</div><div class="app"><i style="background:#1db954"></i>Spotify</div><div class="app"><i style="background:#e1306c"></i>Instagram</div><div class="app"><i style="background:#f5c518"></i>Notes</div></div>
+      <div class="wl"><em>Well Adjusted</em><span>@maya · iPhone · <b class="dot"></b>8.4</span></div></div></figure>
+    <figure><span class="label">Loved (red dot) + pinned roast</span>
+      <div class="frame"><b class="sold" aria-label="Loved"></b><div class="icons"><div class="app"><i style="background:#4285f4"></i>Chrome</div><div class="app"><i style="background:#5865f2"></i>Discord</div><div class="app"><i style="background:#ff4500"></i>Reddit</div><div class="app"><i style="background:#0f9d58"></i>Sheets</div></div>
+      <div class="wl"><em>Chronically Online, Organised</em><span>@jonah · Pixel · <b class="dot"></b>6.1</span></div><p class="pin">“Sheets in the dock is a cry for help.”</p></div></figure>
+    <figure style="margin-top:12px"><span class="label">Your own dock</span>
+      <div class="frame"><span class="tag">Your work</span><div class="icons" style="margin-top:12px"><div class="app"><i style="background:#111"></i>X</div><div class="app"><i style="background:#fc4c02"></i>Strava</div><div class="app"><i style="background:#34a853"></i>Maps</div><div class="app"><i style="background:#fa243c"></i>Music</div></div>
+      <div class="wl"><em>Will Mention the Marathon</em><span>@you · iPhone · awaiting 5 ratings</span></div></div></figure>
+    <figure style="margin-top:12px"><span class="label">Confirming (low-confidence guess)</span>
+      <div class="frame"><div class="icons"><div class="app"><i style="background:#1db954"></i>Spotify ✓</div><div class="app"><i style="background:#34c759"></i>Messages ✓</div><div class="app"><i style="background:#f5c518"></i><span class="guess">Notes?</span></div><div class="app"><i style="background:#e1306c"></i>Instagram ✓</div></div>
+      <div class="wl" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><span>Is this Notes?</span><button class="btn">Looks right</button></div></div></figure>
+    <figure style="margin-top:12px"><span class="label">Reported / hidden</span>
+      <div class="frame"><div class="icons hidden-dock"><div class="app"><i style="background:#888"></i>&nbsp;</div><div class="app"><i style="background:#888"></i>&nbsp;</div><div class="app"><i style="background:#888"></i>&nbsp;</div><div class="app"><i style="background:#888"></i>&nbsp;</div></div>
+      <div class="wl"><span>This dock is hidden while a report is reviewed.</span></div></div></figure>
+  </div>
+</section>
+
+<section id="motion"><div class="sec-h"><span class="num">06</span><h2>Motion</h2></div>
+  <div class="controls">
+    <button class="btn" id="replay">Replay all</button>
+    <label><input type="checkbox" id="slow"> 10% speed</label>
+    <label><input type="checkbox" id="rm"> Reduced motion</label>
+  </div>
+  <div class="stage" id="stage">
+    <div class="cell m-settle"><div class="demo"><i class="mini" style="background:#1db954"></i></div><div><p class="m-name">Icons settle</p><p class="m-spec">0.6s · spring · on first view</p></div></div>
+    <div class="cell m-sold"><div class="demo"><div style="position:relative;width:120px;height:80px;background:var(--frame);box-shadow:var(--sh-frame)"><b class="sold"></b></div></div><div><p class="m-name">Love: red dot</p><p class="m-spec">0.35s · scale 1.4 → 1</p></div></div>
+    <div class="cell m-pin"><div class="demo"><p class="pin" style="position:static">“Does your phone also own a blazer?”</p></div><div><p class="m-name">Roast card swings in</p><p class="m-spec">0.6s · spring · once</p></div></div>
+    <div class="cell m-bar"><div class="demo"><div class="vbar"><i></i></div></div><div><p class="m-name">Battle vote bar</p><p class="m-spec">0.6s · ease-out-expo</p></div></div>
+    <div class="cell m-conf"><div class="demo"><span class="dot" style="width:16px;height:16px"></span><div class="confetti" id="conf"></div></div><div><p class="m-name">Winner confetti</p><p class="m-spec">1s · 14 pieces · off when reduced</p></div></div>
+    <div class="cell m-shake"><div class="demo"><p class="q t-title">“Bold.”</p></div><div><p class="m-name">Roast lands</p><p class="m-spec">0.4s · 4px shake</p></div></div>
+  </div>
+  <table class="budget"><tr><th>Budget</th><th>Limit</th></tr>
+    <tr><td>Longest single motion</td><td>1s (confetti)</td></tr>
+    <tr><td>Moving at once on screen</td><td>2 or fewer</td></tr>
+    <tr><td>Properties animated</td><td>transform and opacity only (bar width is the one exception)</td></tr>
+    <tr><td>Reduced motion</td><td>everything off; states appear instantly; nothing is lost</td></tr></table>
+</section>
+<footer>App Dock design system v1 · 26 Nov 2026 · tokens live in :root on this page</footer>
+</div>
+<script>
+const stage=document.getElementById('stage'),root=document.documentElement;
+const conf=document.getElementById('conf');
+for(let i=0;i<14;i++){const b=document.createElement('b');const a=i/14*Math.PI*2;b.style.setProperty('--x',Math.cos(a)*70+'px');b.style.setProperty('--y',Math.sin(a)*45+'px');b.style.background=['#d7261e','#111110','#f5c518','#1db954'][i%4];conf.appendChild(b)}
+function replay(){stage.classList.remove('play');void stage.offsetWidth;stage.classList.add('play')}
+document.getElementById('replay').onclick=replay;
+document.getElementById('slow').onchange=e=>{root.style.setProperty('--speed',e.target.checked?10:1);replay()};
+document.getElementById('rm').onchange=e=>{document.body.classList.toggle('reduced',e.target.checked);replay()};
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&replay()),{threshold:.3}).observe(stage);
+</script>
+</body></html>

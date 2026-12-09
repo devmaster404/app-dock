@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>What’s on your App Dock?</title>
+<meta name="description" content="Post your phone’s app dock. The internet rates it, roasts it and battles it.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f6f3ec"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#f6f3ec;--wall-2:#ece7dc;--frame:#fff;--ink:#111110;--ink-2:#4a4a46;--ink-3:#66655f;--rule:#e0dbd0;--red:#d7261e;--red-ink:#fff;
+  --f-display:"Instrument Serif",Georgia,serif;--f-ui:"Inter Tight",system-ui,sans-serif;--f-label:"IBM Plex Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:40px;--s7:64px;--s8:96px;--s9:144px;
+  --r-frame:2px;--r-icon:22%;--r-pill:999px;
+  --sh-frame:0 0 0 1px rgb(17 17 16 / .06),0 30px 60px -30px rgb(17 17 16 / .25);
+  --ease-out:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--wall);color:var(--ink);font:17px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--s6)}
+.concept{background:var(--ink);color:var(--wall);font:500 13px/1.45 var(--f-label);padding:var(--s2) var(--s4);text-align:center}
+.label{font:500 13px/1.45 var(--f-label);color:var(--ink-3)}
+h2{font:400 72px/1 var(--f-display);letter-spacing:-.01em}
+h2 em,h1 em{font-style:italic}
+.sub{color:var(--ink-2);max-width:46ch;margin-top:var(--s3)}
+section{padding:var(--s8) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 15px/1 var(--f-ui);border:0;border-radius:var(--r-pill);padding:14px 22px;min-height:44px;cursor:pointer;background:var(--red);color:var(--red-ink);text-decoration:none;transition:transform .2s var(--ease-out),background .2s}
+.btn:hover{background:#b81f18}.btn:active{transform:scale(.97)}
+.btn:focus-visible,.chip:focus-visible,a:focus-visible,.vs-pick:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--frame)}
+/* header */
+header.hd{position:sticky;top:0;z-index:10;background:rgb(246 243 236 / .92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+header.hd .wrap{display:flex;align-items:center;gap:var(--s5);min-height:68px}
+.wm{font:italic 400 26px/1 var(--f-display);text-decoration:none;margin-right:auto;min-height:44px;display:inline-flex;align-items:center}
+.wm .short{display:none}
+nav.links{display:flex;gap:var(--s5)}
+nav.links a{text-decoration:none;font-weight:500;font-size:15px;padding:12px 0}
+nav.links a:hover{text-decoration:underline;text-underline-offset:4px}
+/* hero */
+.hero{padding:var(--s7) 0 var(--s8)}
+.friend{display:none;background:var(--frame);box-shadow:var(--sh-frame);padding:var(--s3) var(--s4);margin-bottom:var(--s6);font-size:15px}
+.friend.on{display:block}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s7);align-items:center}
+h1{font:400 112px/.98 var(--f-display);letter-spacing:-.015em}
+.h1-2{display:block;font-style:italic;color:var(--ink-2);font-size:.62em;margin-top:var(--s3)}
+.hero .sub{font-size:19px;margin-top:var(--s5)}
+.cta-row{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+.note{margin-top:var(--s3)}
+.bay{background:var(--wall-2);padding:var(--s6) var(--s5) var(--s7);display:grid;place-items:center}
+/* frame */
+.frame{position:relative;background:var(--frame);box-shadow:var(--sh-frame);border-radius:var(--r-frame);padding:var(--s5);width:100%;transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out)}
+.frame.lift:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgb(17 17 16 / .06),0 40px 70px -30px rgb(17 17 16 / .32)}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3);list-style:none}
+.app{text-align:center;font:500 13px/1.3 var(--f-ui);color:var(--ink-2);text-decoration:none;display:block}
+.app i{display:block;aspect-ratio:1;border-radius:var(--r-icon);margin-bottom:6px;position:relative;max-width:72px;margin-inline:auto}
+.app i::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .08)}
+.wl{margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--rule)}
+.wl em{display:block;font:italic 400 26px/1.15 var(--f-display);color:var(--ink)}
+.wl span{font:400 13px/1.45 var(--f-label);color:var(--ink-3)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);vertical-align:1px;margin-right:4px}
+.ex{position:absolute;top:var(--s2);right:var(--s2);font:500 13px/1 var(--f-label);color:var(--ink-3)}
+.pin{position:absolute;right:-18px;bottom:-34px;transform:rotate(-3deg);background:#fffdf7;box-shadow:0 8px 20px -8px rgb(17 17 16 / .35);padding:var(--s2) var(--s3);font:italic 400 19px/1.25 var(--f-display);max-width:230px}
+.react{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4)}
+.chip{font:500 14px/1 var(--f-ui);background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-pill);padding:10px 14px;min-height:44px;cursor:pointer}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sold{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:var(--red);box-shadow:0 2px 6px rgb(0 0 0 / .2);display:none}
+.frame.loved .sold{display:block;animation:sold .35s var(--spring)}
+@keyframes sold{from{transform:scale(1.4);opacity:0}}
+/* battle */
+.battle{background:var(--frame);border-block:1px solid var(--rule)}
+.head-row{display:flex;justify-content:space-between;align-items:end;gap:var(--s5);flex-wrap:wrap}
+.vs-row{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s6);align-items:center;justify-items:stretch;margin-top:var(--s6)}
+.vs-pick{all:unset;cursor:pointer;display:flex;border-radius:var(--r-frame);align-self:stretch}
+.vs-pick .frame{display:flex;flex-direction:column}.vs-pick .wl{flex:1}.vs-pick .pick{margin-top:auto}
+.vs-pick .frame{background:var(--wall)}
+.vs-pick:hover .frame{transform:translateY(-6px)}
+.vs-pick.won .frame{box-shadow:0 0 0 2px var(--red),var(--sh-frame)}
+.vs-pick.lost{opacity:.55}
+.pick{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:var(--s3);border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px var(--ink);font:600 15px/1 var(--f-ui);transition:background .2s,color .2s}
+.vs-pick:hover .pick{background:var(--ink);color:var(--wall)}.vs-pick.won .pick{background:var(--red);color:var(--red-ink);box-shadow:none}.vs-pick.won .pick::before{content:"✓ "}
+.vs{font:italic 400 56px/1 var(--f-display);color:var(--red)}
+.battle .vbar{visibility:hidden}.battle.voted .vbar{visibility:visible}
+.vbar{height:10px;background:var(--wall-2);border-radius:var(--r-pill);overflow:hidden;margin-top:var(--s5)}
+.vbar i{display:block;height:100%;width:0;background:var(--red);border-radius:inherit;transition:width .6s var(--ease-out)}
+.result{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);margin-top:var(--s3);min-height:44px;flex-wrap:wrap}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5);margin-top:var(--s6);list-style:none}
+.step{border-top:1.5px solid var(--ink);padding-top:var(--s4)}
+.step h3{font:italic 400 32px/1.1 var(--f-display);margin:var(--s2) 0}
+.step p{color:var(--ink-2)}
+.named{display:flex;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s3)}
+.named span{display:inline-flex;align-items:center;gap:6px;background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-pill);padding:4px 10px 4px 4px;font-size:14px}
+.named i{width:22px;height:22px;border-radius:var(--r-icon)}
+.named .q{background:#fff4d6}
+.privacy{margin-top:var(--s6);padding:var(--s4) var(--s5);background:var(--wall-2);display:flex;gap:var(--s3);align-items:baseline;flex-wrap:wrap}
+.privacy b{font:italic 400 22px/1.2 var(--f-display)}
+/* feed */
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s6) var(--s5);margin-top:var(--s6);align-items:start}
+
+.pull{font:italic 400 30px/1.15 var(--f-display);margin-bottom:var(--s4)}
+/* this week */
+.week{background:var(--wall-2)}
+.week-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);margin-top:var(--s6);align-items:center}
+.no1 .rank1{font:500 13px/1.45 var(--f-label);color:var(--red);margin-bottom:var(--s3);display:block}
+.rank{list-style:none}
+.rank li{display:grid;grid-template-columns:48px 1fr auto;gap:var(--s3);align-items:baseline;padding:var(--s4) 0;border-bottom:1px solid var(--rule)}
+.rank li:first-child{border-top:1px solid var(--rule)}
+.rank .n{font:500 13px/1.45 var(--f-label);color:var(--ink-3)}
+.rank em{font:italic 400 24px/1.2 var(--f-display)}
+.rank small{font:400 13px/1.45 var(--f-label);color:var(--ink-3);margin-left:var(--s2)}
+.rank .sc{font:400 32px/1 var(--f-display)}
+.roasted{margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--frame);display:flex;gap:var(--s3);align-items:baseline;flex-wrap:wrap}.roasted em{font:italic 400 22px/1.2 var(--f-display)}
+.roast-mode{margin-top:var(--s5);display:flex;gap:var(--s4);align-items:center;flex-wrap:wrap}
+/* cta */
+.cta{text-align:center}
+.cta h2{font-size:112px}
+.cta-grid{display:grid;grid-template-columns:1fr auto;gap:var(--s7);align-items:center;text-align:left}
+.card{width:240px;aspect-ratio:9/16;background:var(--ink);color:var(--wall);padding:var(--s5);display:flex;flex-direction:column;justify-content:space-between;transform:rotate(2deg);margin-right:var(--s4);box-shadow:0 30px 60px -20px rgb(17 17 16 / .4)}
+.card .icons{gap:var(--s2);grid-template-columns:repeat(2,1fr)}.card .app i{max-width:44px}
+.frame:has(>.ex){padding-top:var(--s6)}
+.card .app{color:var(--wall);font-size:12px}
+.card .score{font:400 88px/1 var(--f-display)}
+.card em{font:italic 400 24px/1.1 var(--f-display)}
+footer{border-top:1px solid var(--rule);padding:var(--s6) 0}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+footer nav{display:flex;gap:var(--s5)}
+footer a{font-size:15px;text-decoration:none;padding:12px 0}
+footer a:hover{text-decoration:underline}
+/* dialog */
+dialog{border:0;border-radius:var(--r-frame);padding:0;max-width:520px;width:calc(100% - 32px);background:var(--wall);color:var(--ink);box-shadow:0 40px 80px -20px rgb(0 0 0 / .4);margin:auto}
+dialog::backdrop{background:rgb(17 17 16 / .5)}
+.dlg{padding:var(--s6) var(--s5) var(--s5)}
+.dots{display:flex;gap:6px;margin-bottom:var(--s5);max-width:calc(100% - 52px)}
+.dots i{flex:1;height:3px;background:var(--rule)}
+.dots i.on{background:var(--ink)}
+.dlg h3{font:400 40px/1.05 var(--f-display);margin-bottom:var(--s3)}
+.opts{display:grid;gap:var(--s3);margin-top:var(--s4)}
+.opt{display:flex;justify-content:space-between;align-items:center;background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-frame);padding:var(--s4);cursor:pointer;text-align:left;min-height:56px}
+.opt[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt small{color:var(--ink-3);font-size:14px}
+.reading{list-style:none;margin-top:var(--s4);display:grid;gap:var(--s3)}
+.reading li::before{content:"✓ ";color:var(--red)}
+.dlg input{width:100%;font:italic 400 24px/1.2 var(--f-display);padding:var(--s3) var(--s4);border:1px solid var(--rule);background:var(--frame);border-radius:var(--r-frame);margin-top:var(--s4)}
+.dlg .act{display:flex;justify-content:space-between;gap:var(--s3);margin-top:var(--s6)}
+.x{position:absolute;top:var(--s3);right:var(--s3);width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer;border-radius:50%}
+.x:hover{background:var(--wall-2)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:1100px){h1{font-size:88px}.cta h2{font-size:88px}}
+@media (max-width:820px){
+  .wrap{padding:0 var(--s4)}
+  section{padding:var(--s7) 0}
+  h1{font-size:52px;line-height:1}
+  h2,.cta h2{font-size:40px;line-height:1.05}
+  .wm .long{display:none}.wm .short{display:inline}
+  nav.links{display:none}
+  .hero{padding:var(--s5) 0 var(--s7)}
+  .hero-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .bay{padding:var(--s5) var(--s4) var(--s7)}
+  .hero .sub{display:none}
+  .frame{padding:var(--s4)}
+  .wl em{font-size:22px;line-height:1.2}
+  .app{font-size:12px}
+  .pin{right:-4px;bottom:-30px;font-size:17px;max-width:200px}
+  .vs-row{gap:var(--s2);margin-top:var(--s5)}
+  .vs-row .icons{grid-template-columns:repeat(2,1fr);gap:var(--s2)}
+  .vs-row .frame{padding:var(--s3)}
+  .vs-row .wl em{font-size:17px;line-height:1.2}.vs-row .app{font-size:11px}
+  .vs{font-size:28px}
+  .steps{grid-template-columns:1fr;gap:var(--s5)}
+  .step{scroll-snap-align:start}
+  .feed,.week-grid,.cta-grid{grid-template-columns:1fr;gap:var(--s6)}
+  .feed .frame:nth-child(2){margin-top:0}
+  .feed .frame:nth-child(3){display:none}
+  .pull{font-size:26px}
+  .cta-grid{text-align:center}.cta-grid .cta-row{justify-content:center}
+  .card{margin:0 auto;width:200px}
+  footer .wrap{flex-direction:column;gap:var(--s2)}
+  .vs-row .pick{font-size:14px}
+  .card .score{font-size:72px}
+}
+
+/* motion (budget: 1s max, transform/opacity only, off when reduced) */
+@media (prefers-reduced-motion:no-preference){
+  .js [data-settle] .app i{opacity:0;transform:translateY(-18px) scale(.9)}
+  .js [data-settle].in .app i{animation:settle .6s var(--spring) both}
+  .js [data-settle].in li:nth-child(2) .app i{animation-delay:.06s}
+  .js [data-settle].in li:nth-child(3) .app i{animation-delay:.12s}
+  .js [data-settle].in li:nth-child(4) .app i{animation-delay:.18s}
+  .js .pin{opacity:0}
+  .js .in .pin{animation:swing .6s var(--spring) .35s both}
+  .chip.shake{animation:shake .4s ease-in-out}
+}
+@keyframes settle{to{opacity:1;transform:none}}
+@keyframes swing{from{opacity:0;transform:rotate(-14deg) translateY(-10px)}to{opacity:1;transform:rotate(-3deg)}}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.confetti{position:fixed;pointer-events:none;z-index:50;width:6px;height:10px;animation:pop 1s var(--ease-out) forwards}
+@keyframes pop{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(320deg)}}
+
+/* features */
+.toolbar{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s6)}
+.seg{display:flex;gap:var(--s2)}
+.chip[aria-checked=true]{background:var(--ink);color:var(--wall);border-color:var(--ink)}
+#roastmode[aria-pressed=true]{background:var(--ink);color:var(--wall)}
+#feedmsg{min-height:20px;margin-top:var(--s2)}
+.feed{margin-top:var(--s4)}
+.feed.roast .pull{font-size:38px;color:var(--red)}
+.feed.roast .icons{opacity:.6}
+.rate{display:grid;grid-template-columns:auto 1fr 2ch;gap:var(--s3);align-items:center;margin-top:var(--s4);font:500 13px/1.45 var(--f-label);color:var(--ink-3)}
+.rate input{accent-color:var(--red);min-height:44px;width:100%}
+.rate output{font:400 24px/1 var(--f-display);color:var(--ink);text-align:right}
+.share{margin-top:var(--s3)}
+.try-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:var(--s7);margin-top:var(--s6);align-items:start}
+.appgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s2)}
+.pickapp{background:var(--frame);border:1px solid var(--rule);border-radius:var(--r-frame);padding:var(--s3) var(--s1);font:500 12px/1.3 var(--f-ui);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;transition:transform .2s var(--ease-out)}
+.pickapp i{width:36px;height:36px;border-radius:var(--r-icon)}
+.pickapp:hover{transform:translateY(-2px)}
+.pickapp[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pickapp:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.pickapp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#tryicons{min-height:96px}
+#tryicons:empty::before{content:"Your four apps go here.";grid-column:1/-1;align-self:center;text-align:center;color:var(--ink-3);font-size:15px}
+#tryframe .cta-row{margin-top:var(--s5)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--wall);padding:12px 18px;border-radius:var(--r-pill);font-size:15px;z-index:60}
+@media (max-width:820px){
+  .try-grid{grid-template-columns:1fr;gap:var(--s5)}
+  .appgrid{grid-template-columns:repeat(4,1fr)}
+  .feed.roast .pull{font-size:30px}
+}
+
+/* live */
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+label.btn:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.how{margin-top:var(--s4);color:var(--ink-2);font-size:15px}
+.err{color:var(--red);font-size:15px;min-height:1.6em;margin-top:var(--s3)}
+.confirm{list-style:none;display:grid;gap:var(--s3);margin-top:var(--s4)}
+.confirm li{display:grid;grid-template-columns:56px 1fr 44px;gap:var(--s3);align-items:center}
+.confirm img{width:56px;height:56px;border-radius:var(--r-icon)}
+.dlg .confirm input{margin:0;font:500 17px/1.3 var(--f-ui);padding:10px 12px;min-height:44px}
+.x.small{position:static;font-size:20px}
+.phonepick{border:0;display:flex;gap:var(--s4);align-items:center;margin-top:var(--s4);flex-wrap:wrap}
+.phonepick label{display:flex;gap:6px;align-items:center;min-height:44px;font-size:15px}
+.app i img{width:100%;height:100%;border-radius:inherit;display:block}
+.wl em a{text-decoration:none}.wl em a:hover{text-decoration:underline}
+#dockview{max-width:560px}#dockview .dlg{padding-top:64px}
+.verdict{display:flex;gap:var(--s4);align-items:baseline;margin:var(--s5) 0 var(--s2)}
+.verdict .big{font:400 72px/1 var(--f-display)}
+.verdict p{color:var(--ink-2);font-size:15px}
+#dockview h4{font:italic 400 28px/1.2 var(--f-display);margin-top:var(--s6)}
+.reviews{list-style:none;margin-top:var(--s3)}
+.reviews li{display:grid;grid-template-columns:1fr auto;gap:var(--s1) var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--rule);align-items:center}
+.reviews .rv{font:italic 400 20px/1.3 var(--f-display);grid-column:1}
+.reviews .label{grid-column:1}.reviews .chip{grid-column:2;grid-row:1/3}
+.review-form{margin-top:var(--s4);display:grid;gap:var(--s2);justify-items:start}
+.review-form textarea{width:100%;font:17px/1.5 var(--f-ui);padding:var(--s3);border:1px solid var(--rule);border-radius:var(--r-frame);background:var(--frame);resize:vertical}
+#mebtn{white-space:nowrap}
+@media (max-width:820px){#mebtn{display:none}}
+</style></head>
+<body>
+<div class="concept">Concept preview · example docks · nothing here posts</div>
+<header class="hd"><div class="wrap">
+  <a class="wm" href="#top"><span class="long">What’s on your App Dock?</span><span class="short">App Dock?</span></a>
+  <nav class="links" aria-label="Main"><a href="#try">Try it</a><a href="#feed">Feed</a><a href="#battle">Battles</a><a href="#week">Rankings</a></nav>
+  <button class="btn" data-post>Post your dock</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <p class="friend" id="friend"></p>
+  <div class="hero-grid">
+    <div>
+      <h1>What’s on your App Dock?<span class="h1-2">Your dock is a self‑portrait.</span></h1>
+      <p class="sub">Four apps, hung on the wall for the internet to judge. Post yours, then critique everyone else’s.</p>
+      <div class="cta-row"><button class="btn" data-post>Post your dock</button><a class="btn ghost" href="#feed">Visit the gallery</a></div>
+      <p class="label note">One tap on iPhone. One share on Android.</p>
+    </div>
+    <div class="bay">
+      <article class="frame lift" data-dock data-settle>
+        <span class="ex">Example</span><b class="sold" aria-hidden="true"></b>
+        <ul class="icons" aria-label="Apps in this dock">
+          <li><span class="app"><i style="background:#1f6feb"></i>Outlook</span></li><li><span class="app"><i style="background:#4a154b"></i>Slack</span></li><li><span class="app"><i style="background:#0a66c2"></i>LinkedIn</span></li><li><span class="app"><i style="background:#5b5fc7"></i>Teams</span></li></ul>
+        <div class="wl"><em>Study in Lanyard</em><span>@sam · Galaxy · <b class="dot"></b>2.3 / 10</span></div>
+        <div class="react"><button class="chip" aria-pressed="false">Mid 😐</button><button class="chip" aria-pressed="false">Roast 💀</button><button class="chip" aria-pressed="false" data-love>Love 🔥</button></div>
+        <p class="pin">“Does your phone also own a blazer?”</p>
+      </article>
+    </div>
+  </div>
+</div></section>
+
+<section class="battle" id="battle"><div class="wrap">
+  <div class="head-row"><div><h2>Two docks. <em>One wall.</em></h2><p class="sub">Tap the better dock. Every pick moves this week’s rankings. No sign‑in needed.</p></div></div>
+  <div class="vs-row">
+    <button class="vs-pick" data-side="a" aria-label="Vote for Well Adjusted"><div class="frame">
+      <ul class="icons"><li><span class="app"><i style="background:#34c759"></i>Messages</span></li><li><span class="app"><i style="background:#1db954"></i>Spotify</span></li><li><span class="app"><i style="background:#e1306c"></i>Instagram</span></li><li><span class="app"><i style="background:#f5c518"></i>Notes</span></li></ul>
+      <div class="wl"><em>Well Adjusted</em><span>@maya</span></div><span class="pick">Pick this dock</span></div></button>
+    <span class="vs" aria-hidden="true">vs.</span>
+    <button class="vs-pick" data-side="b" aria-label="Vote for Will Mention the Marathon"><div class="frame">
+      <ul class="icons"><li><span class="app"><i style="background:#111"></i>X</span></li><li><span class="app"><i style="background:#fc4c02"></i>Strava</span></li><li><span class="app"><i style="background:#34a853"></i>Maps</span></li><li><span class="app"><i style="background:#fa243c"></i>Music</span></li></ul>
+      <div class="wl"><em>Will Mention the Marathon</em><span>@leo</span></div><span class="pick">Pick this dock</span></div></button>
+  </div>
+  <div class="vbar" aria-hidden="true"><i id="vbar"></i></div>
+  <div class="result" aria-live="polite"><span class="label" id="vres">Example pair. Tap one to vote.</span><button class="btn ghost" id="vnext" hidden>Next pair →</button></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>Submit your <em>work.</em></h2>
+  <p class="sub">No screenshots to crop, no apps to pick. We frame it, name every app and hang it.</p>
+  <ol class="steps">
+    <li class="step"><span class="label">IPHONE</span><h3>One tap</h3><p>Add our Shortcut once. Next time, double‑tap the back of your phone.</p></li>
+    <li class="step"><span class="label">ANDROID</span><h3>One share</h3><p>Install the site, take a screenshot, then Share → App Dock.</p></li>
+    <li class="step"><span class="label">EVERY PHONE</span><h3>Real icons, named</h3><p>Each icon is cut from your screen and named. Tap “Looks right”, or fix one.</p>
+      <div class="named"><span><i style="background:#1db954"></i>Spotify ✓</span><span class="q"><i style="background:#f5c518"></i>Is this Notes?</span></div></li>
+  </ol>
+  <p class="privacy"><b>Only the dock is hung.</b><span>The rest of your screenshot is deleted. Wallpaper and notifications are never kept.</span></p>
+</div></section>
+
+<section id="feed" style="padding-top:0"><div class="wrap">
+  <div class="head-row"><div><h2>The critics <em>are in.</em></h2><p class="sub">Score a dock, react, leave a review. The sharpest review gets pinned to the frame.</p></div><a class="btn ghost" href="#feed">Enter the feed</a></div>
+  <div class="toolbar" role="group" aria-label="Feed options">
+    <div class="seg" role="radiogroup" aria-label="Phone"><button class="chip" role="radio" aria-checked="true" data-f="all">All</button><button class="chip" role="radio" aria-checked="false" data-f="iphone">iPhone</button><button class="chip" role="radio" aria-checked="false" data-f="android">Android</button></div>
+    <button class="chip" id="roastmode" aria-pressed="false">💀 Roast mode</button>
+  </div>
+  <p class="label" id="feedmsg" aria-live="polite"></p>
+  <div class="feed">
+    <article class="frame lift" data-dock data-settle data-phone="android" data-score="6.1" data-handle="jonah"><span class="ex">Example</span><b class="sold" aria-hidden="true"></b><p class="pull">“Sheets in the dock is a cry for help.”</p>
+      <ul class="icons"><li><span class="app"><i style="background:#4285f4"></i>Chrome</span></li><li><span class="app"><i style="background:#5865f2"></i>Discord</span></li><li><span class="app"><i style="background:#ff4500"></i>Reddit</span></li><li><span class="app"><i style="background:#0f9d58"></i>Sheets</span></li></ul>
+      <div class="wl"><em>Chronically Online, Organised</em><span>@jonah · Pixel · <b class="dot"></b>6.1</span></div>
+      <div class="react"><button class="chip" aria-pressed="false">Mid 😐</button><button class="chip" aria-pressed="false">Roast 💀</button><button class="chip" aria-pressed="false" data-love>Love 🔥</button></div>
+      <label class="rate"><span>Your score</span><input type="range" min="1" max="10" step="1" value="5" aria-label="Your score out of 10"><output>–</output></label>
+      <button class="chip share" type="button">Share ↗</button></article>
+    <article class="frame lift" data-dock data-settle data-phone="iphone" data-score="5.5" data-handle="dee"><span class="ex">Example</span><b class="sold" aria-hidden="true"></b><p class="pull">“The Phone app. In 2026. Respect.”</p>
+      <ul class="icons"><li><span class="app"><i style="background:#1877f2"></i>Facebook</span></li><li><span class="app"><i style="background:#fffc00"></i>Snapchat</span></li><li><span class="app"><i style="background:#ff0000"></i>YouTube</span></li><li><span class="app"><i style="background:#34c759"></i>Phone</span></li></ul>
+      <div class="wl"><em>Family Group Chat Admin</em><span>@dee · iPhone · <b class="dot"></b>5.5</span></div>
+      <div class="react"><button class="chip" aria-pressed="false">Mid 😐</button><button class="chip" aria-pressed="false">Roast 💀</button><button class="chip" aria-pressed="false" data-love>Love 🔥</button></div>
+      <label class="rate"><span>Your score</span><input type="range" min="1" max="10" step="1" value="5" aria-label="Your score out of 10"><output>–</output></label>
+      <button class="chip share" type="button">Share ↗</button></article>
+    <article class="frame lift" data-dock data-settle data-phone="iphone" data-score="7.2" data-handle="leo"><span class="ex">Example</span><b class="sold" aria-hidden="true"></b><p class="pull">“Strava in the dock means you’ve told us already.”</p>
+      <ul class="icons"><li><span class="app"><i style="background:#111"></i>X</span></li><li><span class="app"><i style="background:#fc4c02"></i>Strava</span></li><li><span class="app"><i style="background:#34a853"></i>Maps</span></li><li><span class="app"><i style="background:#fa243c"></i>Music</span></li></ul>
+      <div class="wl"><em>Will Mention the Marathon</em><span>@leo · iPhone · <b class="dot"></b>7.2</span></div>
+      <div class="react"><button class="chip" aria-pressed="false">Mid 😐</button><button class="chip" aria-pressed="false">Roast 💀</button><button class="chip" aria-pressed="false" data-love>Love 🔥</button></div>
+      <label class="rate"><span>Your score</span><input type="range" min="1" max="10" step="1" value="5" aria-label="Your score out of 10"><output>–</output></label>
+      <button class="chip share" type="button">Share ↗</button></article>
+  </div>
+</div></section>
+
+<section class="week" id="week"><div class="wrap">
+  <h2>This week’s <em>collection.</em></h2>
+  <div class="week-grid">
+    <article class="frame no1" data-settle><span class="rank1">● NO. 1 THIS WEEK · EXAMPLE</span>
+      <ul class="icons"><li><span class="app"><i style="background:#34c759"></i>Messages</span></li><li><span class="app"><i style="background:#1db954"></i>Spotify</span></li><li><span class="app"><i style="background:#e1306c"></i>Instagram</span></li><li><span class="app"><i style="background:#f5c518"></i>Notes</span></li></ul>
+      <div class="wl"><em>Well Adjusted</em><span>@maya · iPhone · <b class="dot"></b>8.4</span></div></article>
+    <div>
+      <ol class="rank">
+        <li><span class="n">01</span><span><em>Well Adjusted</em><small>@maya</small></span><span class="sc">8.4</span></li>
+        <li><span class="n">02</span><span><em>Doomscroll, Then Breathe</em><small>@priya</small></span><span class="sc">7.8</span></li>
+        <li><span class="n">03</span><span><em>Will Mention the Marathon</em><small>@leo</small></span><span class="sc">7.2</span></li>
+        </ol>
+      <p class="roasted"><span class="label">MOST ROASTED</span> <em>Study in Lanyard</em> <small class="label">@sam · 2.3</small></p>
+      <div class="roast-mode"><a class="btn ghost" href="#feed" id="roastlink">Turn on roast mode</a><span class="label">The feed, sorted by the funniest reviews.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="try"><div class="wrap">
+  <div class="head-row"><div><h2>Try it <em>before you post.</em></h2><p class="sub">Pick four apps to see the title the gallery would give your dock, and the card you’d share. Nothing leaves this page.</p></div></div>
+  <div class="try-grid">
+    <div><div class="appgrid" role="group" aria-label="Pick four apps"><button class="pickapp" type="button" aria-pressed="false" data-c="#34c759" data-k="talk"><i style="background:#34c759"></i>Messages</button><button class="pickapp" type="button" aria-pressed="false" data-c="#25d366" data-k="talk"><i style="background:#25d366"></i>WhatsApp</button><button class="pickapp" type="button" aria-pressed="false" data-c="#34c759" data-k="old"><i style="background:#34c759"></i>Phone</button><button class="pickapp" type="button" aria-pressed="false" data-c="#1f6feb" data-k="work"><i style="background:#1f6feb"></i>Mail</button><button class="pickapp" type="button" aria-pressed="false" data-c="#0a64d6" data-k="work"><i style="background:#0a64d6"></i>Outlook</button><button class="pickapp" type="button" aria-pressed="false" data-c="#4a154b" data-k="work"><i style="background:#4a154b"></i>Slack</button><button class="pickapp" type="button" aria-pressed="false" data-c="#5b5fc7" data-k="work"><i style="background:#5b5fc7"></i>Teams</button><button class="pickapp" type="button" aria-pressed="false" data-c="#0a66c2" data-k="work"><i style="background:#0a66c2"></i>LinkedIn</button><button class="pickapp" type="button" aria-pressed="false" data-c="#e1306c" data-k="scroll"><i style="background:#e1306c"></i>Instagram</button><button class="pickapp" type="button" aria-pressed="false" data-c="#111111" data-k="scroll"><i style="background:#111111"></i>TikTok</button><button class="pickapp" type="button" aria-pressed="false" data-c="#111111" data-k="scroll"><i style="background:#111111"></i>X</button><button class="pickapp" type="button" aria-pressed="false" data-c="#ff4500" data-k="scroll"><i style="background:#ff4500"></i>Reddit</button><button class="pickapp" type="button" aria-pressed="false" data-c="#1db954" data-k="calm"><i style="background:#1db954"></i>Spotify</button><button class="pickapp" type="button" aria-pressed="false" data-c="#f5c518" data-k="calm"><i style="background:#f5c518"></i>Notes</button><button class="pickapp" type="button" aria-pressed="false" data-c="#8e8e93" data-k="calm"><i style="background:#8e8e93"></i>Camera</button><button class="pickapp" type="button" aria-pressed="false" data-c="#ff9500" data-k="calm"><i style="background:#ff9500"></i>Photos</button><button class="pickapp" type="button" aria-pressed="false" data-c="#fc4c02" data-k="fit"><i style="background:#fc4c02"></i>Strava</button><button class="pickapp" type="button" aria-pressed="false" data-c="#34a853" data-k="fit"><i style="background:#34a853"></i>Maps</button><button class="pickapp" type="button" aria-pressed="false" data-c="#58cc02" data-k="fit"><i style="background:#58cc02"></i>Duolingo</button><button class="pickapp" type="button" aria-pressed="false" data-c="#4285f4" data-k="web"><i style="background:#4285f4"></i>Chrome</button><button class="pickapp" type="button" aria-pressed="false" data-c="#0a84ff" data-k="web"><i style="background:#0a84ff"></i>Safari</button><button class="pickapp" type="button" aria-pressed="false" data-c="#ff0000" data-k="scroll"><i style="background:#ff0000"></i>YouTube</button><button class="pickapp" type="button" aria-pressed="false" data-c="#5865f2" data-k="web"><i style="background:#5865f2"></i>Discord</button><button class="pickapp" type="button" aria-pressed="false" data-c="#0b5e3b" data-k="work"><i style="background:#0b5e3b"></i>Banking</button></div>
+      <p class="label" id="trycount" aria-live="polite" style="margin-top:12px">0 of 4 picked</p></div>
+    <article class="frame" id="tryframe"><ul class="icons" id="tryicons"></ul>
+      <div class="wl"><em id="trytitle">Untitled, for now</em><span>you · your phone</span></div>
+      <div class="cta-row"><button class="btn ghost" id="tryclear" type="button">Start over</button><button class="btn" data-post>Post the real one</button></div></article>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap cta-grid">
+  <div><h2>The gallery is <em>open.</em></h2><p class="sub">Post yours and get a share card: your dock, its title and its score, sized for stories.</p>
+    <div class="cta-row"><button class="btn" data-post>Post your dock</button><a class="btn ghost" href="#battle">Start judging</a></div></div>
+  <div class="card" aria-label="Example share card">
+    <span class="label" style="color:#c9c5bb">WHAT’S ON YOUR APP DOCK?</span>
+    <div><span class="score" id="cardscore">8.4</span><em style="display:block" id="cardtitle">Well Adjusted</em></div>
+    <ul class="icons" id="cardicons"><li><span class="app"><i style="background:#34c759"></i>Messages</span></li><li><span class="app"><i style="background:#1db954"></i>Spotify</span></li><li><span class="app"><i style="background:#e1306c"></i>Instagram</span></li><li><span class="app"><i style="background:#f5c518"></i>Notes</span></li></ul>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span class="label">What’s on your App Dock? · concept</span><nav aria-label="Footer"><a href="#top">Privacy</a><a href="#top">Rules</a><a href="#top">Report a dock</a></nav></div></footer>
+
+<dialog id="post" aria-labelledby="post-h">
+  <div class="dlg" style="position:relative">
+    <button class="x" id="px" aria-label="Close">×</button>
+    <p class="label" id="stepn" style="margin-bottom:8px">Step 1 of 5</p><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div data-step="1"><h3 id="post-h">Show us your dock.</h3>
+      <div class="opts">
+        <button class="opt" aria-pressed="false" data-how="iphone"><b>iPhone</b><small>Screenshot your home screen</small></button>
+        <button class="opt" aria-pressed="false" data-how="android"><b>Android</b><small>Share a screenshot</small></button>
+      </div>
+      <p class="how" data-for="iphone" hidden>Press the side button and volume up together on your home screen, then choose that screenshot below. A one‑tap Shortcut is coming at launch.</p>
+      <p class="how" data-for="android" hidden>Install App Dock from your browser’s menu, then share any home‑screen screenshot to it. Or choose one below.</p>
+      <label class="btn" style="margin-top:16px;width:100%">Choose a screenshot<input type="file" id="pfile" accept="image/*" class="sr"></label>
+      <p class="label" style="margin-top:10px">Only the dock leaves your phone. The rest of the screenshot is never uploaded.</p></div>
+    <div data-step="2" hidden><h3>Reading your dock…</h3><ul class="reading" id="preading"><li>Finding your dock</li><li>Cutting out the icons</li><li>Naming the apps</li></ul></div>
+    <div data-step="3" hidden><h3>Is this your dock?</h3>
+      <p class="sub" id="punsure" hidden>We weren’t sure where your dock was. If these aren’t your apps, try a screenshot of your home screen.</p>
+      <ul class="confirm" id="pconfirm"></ul>
+      <datalist id="appnames"></datalist>
+      <fieldset class="phonepick"><legend class="label">Phone</legend><label><input type="radio" name="pphone" value="iphone"> iPhone</label><label><input type="radio" name="pphone" value="android"> Android</label></fieldset></div>
+    <div data-step="4" hidden><h3>Title your work.</h3><p class="sub">Optional. Leave it, and we’ll use our suggestion.</p><label class="label" for="ttl" style="display:block;margin-top:16px">Title</label><input id="ttl" autocomplete="off" maxlength="60">
+      <div id="psignin" hidden><p class="sub" style="margin-top:20px">Sign in to hang your dock. Rating stays open to everyone.</p><div id="gbtn" style="margin-top:12px;min-height:44px"></div></div></div>
+    <div data-step="5" hidden><h3><em>Hung.</em></h3><p class="sub">Your dock is on the wall. Send it to friends so they can judge it.</p>
+      <div class="cta-row"><a class="btn" id="pview" href="#">See your dock</a><button class="btn ghost" id="pshare" type="button">Share ↗</button></div></div>
+    <p class="err" id="perr" role="alert"></p>
+    <div class="act"><button class="btn ghost" id="pback">Back</button><button class="btn" id="pnext">Next</button></div>
+  </div>
+</dialog>
+
+<dialog id="dockview" aria-labelledby="dv-title">
+  <div class="dlg" style="position:relative">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div id="dvbody"><p class="sub">Loading…</p></div>
+  </div>
+</dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// friend link: ?from=sam
+const from=new URLSearchParams(location.search).get('from');
+if(from&&/^[\w.]{1,30}$/.test(from)){const f=$('#friend');f.textContent=`@${from} sent you their dock. Rate it, then show yours.`;f.classList.add('on')}
+// quick rate
+$$('[data-dock]').forEach(d=>d.querySelectorAll('.react .chip').forEach(c=>c.onclick=()=>{
+  const on=c.getAttribute('aria-pressed')!=='true';
+  d.querySelectorAll('.react .chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  c.setAttribute('aria-pressed',on);d.classList.toggle('loved',on&&c.hasAttribute('data-love'));
+}));
+// battle
+let voted=false;
+$$('.vs-pick').forEach(b=>b.onclick=()=>{if(voted)return;voted=true;
+  const a=b.dataset.side==='a',pct=a?64:36;
+  $$('.vs-pick').forEach(x=>x.classList.add(x===b?'won':'lost'));
+  $('#battle').classList.add('voted');$('#vbar').style.width=pct+'%';$('#vres').textContent=`You sided with ${pct}% of the gallery. (Example numbers.)`;$('#vnext').hidden=false});
+$('#vnext').onclick=()=>{voted=false;$$('.vs-pick').forEach(x=>x.classList.remove('won','lost'));$('#battle').classList.remove('voted');$('#vbar').style.width='0';$('#vres').textContent='Example pair. Tap one to vote.';$('#vnext').hidden=true};
+// motion
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35});
+$$('[data-settle]').forEach(el=>rm?el.classList.add('in'):io.observe(el));
+$$('.chip').forEach(c=>{if(c.textContent.includes('Roast'))c.addEventListener('click',()=>{c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')})});
+function confetti(el){if(rm)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/3;
+  for(let i=0;i<14;i++){const b=document.createElement('i');b.className='confetti';const a=i/14*Math.PI*2;
+    b.style.cssText=`left:${cx}px;top:${cy}px;background:${['#d7261e','#111110','#f5c518','#1db954'][i%4]};--x:${Math.cos(a)*110}px;--y:${Math.sin(a)*80}px`;
+    document.body.appendChild(b);setTimeout(()=>b.remove(),1100)}}
+$$('.vs-pick').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('won'))confetti(b)}));
+
+// features
+const toast=t=>{const d=document.createElement('div');d.className='toast';d.role='status';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
+// score slider
+$$('.rate input').forEach(r=>{const o=r.nextElementSibling;r.addEventListener('input',()=>o.textContent=r.value)});
+// share with friend link
+$$('.share').forEach(b=>b.onclick=async()=>{const h=b.closest('[data-handle]').dataset.handle;const u=location.href.split(/[?#]/)[0]+'?from='+h;
+  try{if(navigator.share){await navigator.share({title:'What’s on your App Dock?',url:u});return}await navigator.clipboard.writeText(u);toast('Link copied')}catch(e){toast('Copy this link: '+u)}});
+// phone filter + roast mode
+const feed=$('.feed'),cards=[...feed.children];let filt='all',roast=false;
+function paint(){let n=0;const list=roast?[...cards].sort((a,b)=>a.dataset.score-b.dataset.score):cards;
+  list.forEach(c=>{feed.appendChild(c);const on=filt==='all'||c.dataset.phone===filt;c.hidden=!on;if(on)n++});
+  feed.classList.toggle('roast',roast);$('#roastmode').setAttribute('aria-pressed',roast);
+  $('#feedmsg').textContent=(roast?'Roast mode: most roasted first. ':'')+(filt==='all'?'':`${n} ${filt==='iphone'?'iPhone':'Android'} dock${n===1?'':'s'}.`)}
+$$('.seg .chip').forEach(c=>c.onclick=()=>{$$('.seg .chip').forEach(x=>x.setAttribute('aria-checked',x===c));filt=c.dataset.f;paint()});
+$('#roastmode').onclick=()=>{roast=!roast;paint()};
+$('#roastlink').addEventListener('click',()=>{roast=true;paint()});
+// try-it builder
+const picked=[];
+function title(ks){const c=k=>ks.filter(x=>x===k).length;
+  if(c('work')>=3)return 'Study in Lanyard';if(c('scroll')>=3)return 'Doomscroll Without End';if(c('fit')>=2)return 'Will Mention the Marathon';
+  if(c('old')>=1)return 'Family Group Chat Admin';if(c('web')>=2)return 'Chronically Online, Organised';if(c('calm')>=2)return 'Well Adjusted';
+  if(c('talk')>=2)return 'Replies Within the Minute';if(new Set(ks).size===4)return 'A Bit of Everything';return 'Mixed Media on Glass'}
+function drawTry(){const li=picked.map(b=>`<li><span class="app"><i style="background:${b.dataset.c}"></i>${b.textContent}</span></li>`).join('');
+  $('#tryicons').innerHTML=li;$('#trycount').textContent=`${picked.length} of 4 picked`;
+  $$('.pickapp').forEach(b=>{b.setAttribute('aria-pressed',picked.includes(b));b.disabled=picked.length>=4&&!picked.includes(b)});
+  if(picked.length===4){const t=title(picked.map(b=>b.dataset.k));$('#trytitle').textContent=t;$('#cardtitle').textContent=t;$('#cardscore').textContent='?';$('#cardicons').innerHTML=li;$('#trycount').textContent='4 of 4 picked. Your card below is updated.'}
+  else $('#trytitle').textContent='Untitled, for now'}
+$$('.pickapp').forEach(b=>b.onclick=()=>{const i=picked.indexOf(b);i>=0?picked.splice(i,1):picked.length<4&&picked.push(b);drawTry()});
+$('#tryclear').onclick=()=>{picked.length=0;drawTry()};
+</script>
+<script src="capture.js" defer></script>
+<script src="app.js" defer></script>
+</body></html>

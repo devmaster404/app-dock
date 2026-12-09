@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>What's on your App Dock?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Direction C: Night Glass. The phone at night: deep ink, frosted-glass docks that look like the real thing, a warm glow. */
+:root {
+  --bg: #0e0d14; --bg-2: #17151f; --glass: rgb(255 255 255 / .08); --glass-line: rgb(255 255 255 / .14);
+  --ink: #f4f1ea; --ink-2: #c9c4d6; --ink-3: #a29cb2; --glow-a: #ff8a5c; --glow-b: #9b7bff; --accent: #ffb38a; --accent-ink: #1a1220;
+  --f-display: "DM Serif Display", Georgia, serif; --f-ui: "Manrope", system-ui, sans-serif;
+  --r-sm: 12px; --r-md: 22px; --r-lg: 34px; --r-pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 36px; --s7: 56px; --s8: 88px; --s9: 128px;
+  --spring: cubic-bezier(.34, 1.5, .64, 1); --ease: cubic-bezier(.22, 1, .36, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--f-ui); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.concept { text-align: center; font-size: 13px; padding: 7px 16px; color: var(--ink-2); background: var(--bg-2); }
+h1, h2 { font-family: var(--f-display); font-weight: 400; line-height: 1.02; letter-spacing: -.01em; }
+h1 { font-size: clamp(46px, 7.6vw, 104px); }
+h2 { font-size: clamp(34px, 4.6vw, 60px); }
+h1 em, h2 em { font-style: italic; background: linear-gradient(90deg, var(--glow-a), var(--glow-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); max-width: 36ch; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 var(--s5); border-radius: var(--r-pill); border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font: 600 16px var(--f-ui); text-decoration: none; cursor: pointer; backdrop-filter: blur(12px); transition: transform .25s var(--spring), background .25s; }
+.btn:hover { transform: scale(1.04); background: rgb(255 255 255 / .14); }
+.btn--glow { background: var(--accent); color: var(--accent-ink); border-color: transparent; box-shadow: 0 10px 40px -10px rgb(255 138 92 / .7); }
+.btn--glow:hover { background: #ffc4a3; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.hdr { display: flex; justify-content: space-between; align-items: center; padding: var(--s4) 0; }
+.logo { font: italic 400 24px var(--f-display); text-decoration: none; }
+.hdr nav { display: flex; align-items: center; gap: var(--s5); font-weight: 500; color: var(--ink-2); }
+.hdr nav a { text-decoration: none; }
+.hdr nav a:hover { color: var(--ink); }
+
+/* glass dock: looks like the real one */
+.glass-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); padding: var(--s4); border-radius: 30px; background: rgb(255 255 255 / .12); border: 1px solid var(--glass-line); backdrop-filter: blur(24px) saturate(1.4); }
+.app { display: grid; justify-items: center; gap: 6px; text-decoration: none; font-size: 12px; color: var(--ink-2); }
+.app .i { width: 100%; max-width: 64px; aspect-ratio: 1; border-radius: 23%; display: grid; place-items: center; color: #fff; font: 700 22px var(--f-ui); box-shadow: 0 6px 16px -6px rgb(0 0 0 / .6); transition: transform .4s var(--spring); }
+.app:hover .i { transform: translateY(-6px) scale(1.06); }
+
+.hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s7); align-items: center; padding: var(--s8) 0 var(--s9); }
+.hero::before { content: ""; position: absolute; inset: 10% -10% auto 45%; height: 70%; background: radial-gradient(closest-side, rgb(155 123 255 / .35), transparent), radial-gradient(closest-side at 70% 70%, rgb(255 138 92 / .3), transparent); filter: blur(30px); z-index: -1; }
+.hero .btns { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+.hero .note { margin-top: var(--s4); font-size: 14px; color: var(--ink-3); }
+
+/* the swipe stack */
+.stack { position: relative; height: 420px; }
+.card { position: absolute; inset: 0; margin: auto; width: min(380px, 100%); height: max-content; padding: var(--s5); border-radius: var(--r-lg); background: linear-gradient(160deg, #2a2340, #1a1626); border: 1px solid var(--glass-line); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .8); transition: transform .5s var(--spring), opacity .4s; }
+.card:nth-child(1) { transform: rotate(-7deg) translate(-28px, 14px); opacity: .55; }
+.card:nth-child(2) { transform: rotate(5deg) translate(26px, 8px); opacity: .75; }
+.card .who { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-2); margin-bottom: var(--s4); }
+.card .who b { color: var(--ink); }
+.verdict { display: flex; align-items: baseline; gap: var(--s3); margin-top: var(--s5); }
+.verdict .n { font: italic 400 64px/1 var(--f-display); }
+.verdict span:last-child { color: var(--ink-2); font-size: 15px; }
+.rate { display: flex; justify-content: space-between; gap: var(--s2); margin-top: var(--s5); }
+.rate button { flex: 1; min-height: 48px; border-radius: var(--r-pill); border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font: 600 15px var(--f-ui); cursor: pointer; transition: transform .25s var(--spring); }
+.rate button:hover { transform: scale(1.06); }
+.rate .yes { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+
+section { padding: var(--s8) 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: var(--s5); flex-wrap: wrap; margin-bottom: var(--s6); }
+.sec-head p { color: var(--ink-2); max-width: 40ch; }
+
+.how { padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+.how li { list-style: none; padding: var(--s5); border-radius: var(--r-md); background: var(--bg-2); border: 1px solid var(--glass-line); }
+.how .k { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--glow-a), var(--glow-b)); color: var(--accent-ink); font-weight: 700; }
+.how h3 { font: 400 26px/1.15 var(--f-display); margin: var(--s4) 0 var(--s2); }
+.how p { color: var(--ink-2); }
+.how ol { padding: 0; display: contents; }
+
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 1fr); gap: var(--s4); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: var(--s4); }
+.rail article { scroll-snap-align: start; padding: var(--s5); border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid var(--glass-line); }
+.rail .who { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-2); margin-bottom: var(--s4); }
+.rail .who b { color: var(--ink); }
+.rail .verdict .n { font-size: 44px; }
+.bubble { margin-top: var(--s4); padding: var(--s3) var(--s4); border-radius: 18px 18px 18px 4px; background: rgb(255 255 255 / .1); font-size: 15px; }
+.bubble small { display: block; color: var(--ink-3); margin-top: 2px; }
+.reacts { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s3); }
+.reacts button { min-height: 36px; padding: 0 var(--s3); border-radius: var(--r-pill); border: 1px solid var(--glass-line); background: transparent; color: var(--ink); font: 500 14px var(--f-ui); cursor: pointer; }
+.reacts button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+.battle { position: relative; padding: var(--s7); border-radius: var(--r-lg); background: radial-gradient(120% 120% at 0% 0%, rgb(155 123 255 / .25), transparent 60%), radial-gradient(120% 120% at 100% 100%, rgb(255 138 92 / .22), transparent 60%), var(--bg-2); border: 1px solid var(--glass-line); text-align: center; }
+.battle .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--s5); align-items: center; margin-top: var(--s6); }
+.battle button.side { background: transparent; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; transition: transform .35s var(--spring); }
+.battle button.side:hover { transform: translateY(-6px) scale(1.02); }
+.battle .side .who { margin-top: var(--s3); color: var(--ink-2); font-size: 15px; }
+.battle .or { font: italic 400 48px var(--f-display); color: var(--accent); }
+.battle .out { margin-top: var(--s5); min-height: 26px; color: var(--ink-2); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); }
+.panel { padding: var(--s6); border-radius: var(--r-lg); background: var(--bg-2); border: 1px solid var(--glass-line); }
+.panel h3 { font: 400 32px/1.1 var(--f-display); margin-bottom: var(--s3); }
+.panel p, .panel li { color: var(--ink-2); }
+.panel ul { padding-left: 1.1em; display: grid; gap: var(--s2); margin-top: var(--s3); }
+.lb { list-style: none; padding: 0; display: grid; gap: var(--s2); margin-top: var(--s4); }
+.lb li { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: var(--s3); padding: var(--s3) 0; border-bottom: 1px solid var(--glass-line); color: var(--ink); }
+.lb .n { font: italic 400 24px var(--f-display); color: var(--ink-3); }
+.lb .p { font: italic 400 24px var(--f-display); }
+
+.cta { text-align: center; padding: var(--s9) 0; }
+.cta h2 { font-size: clamp(42px, 6.4vw, 88px); }
+.cta .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s6); }
+footer { border-top: 1px solid var(--glass-line); padding: var(--s5) 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--s4); font-size: 14px; color: var(--ink-3); }
+footer nav { display: flex; gap: var(--s4); }
+
+@media (max-width: 860px) {
+  .hdr nav a:not(.btn) { display: none; }
+  .hero { grid-template-columns: 1fr; padding: var(--s6) 0 var(--s8); gap: var(--s6); }
+  .hero::before { inset: 40% -20% auto -20%; }
+  .stack { height: 400px; }
+  .how, .split { grid-template-columns: 1fr; }
+  .battle { padding: var(--s6) var(--s4); }
+  .battle .vs { grid-template-columns: 1fr; }
+  section { padding: var(--s7) 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<p class="concept">Concept preview: example docks, not real people. Nothing here is saved or sent.</p>
+<div class="wrap">
+  <header class="hdr">
+    <a class="logo" href="#">What’s on your App Dock?</a>
+    <nav aria-label="Main"><a href="#feed">Feed</a><a href="#battle">Battles</a><a href="#roast">Roasts</a><a class="btn btn--glow" href="#how">Post your dock</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="h1">
+      <div>
+        <h1 id="h1">Show us your <em>dock.</em></h1>
+        <p class="lead" style="margin-top:24px">The four apps you touch most, posted for the whole internet to rate, roast and battle. Then return the favour.</p>
+        <div class="btns"><a class="btn btn--glow" href="#how">Post your dock</a><a class="btn" href="#feed">Start rating</a></div>
+        <p class="note">One tap on iPhone. One share on Android. No screenshots to crop.</p>
+      </div>
+      <div class="stack" aria-label="Example docks to rate">
+        <div class="card" aria-hidden="true"><div class="glass-dock"><span class="app"><span class="i" style="background:#0078d4">O</span>Outlook</span><span class="app"><span class="i" style="background:#4a154b">S</span>Slack</span><span class="app"><span class="i" style="background:#0a66c2">L</span>LinkedIn</span><span class="app"><span class="i" style="background:#6264a7">T</span>Teams</span></div></div>
+        <div class="card" aria-hidden="true"><div class="glass-dock"><span class="app"><span class="i" style="background:#25d366">W</span>WhatsApp</span><span class="app"><span class="i" style="background:#111">T</span>TikTok</span><span class="app"><span class="i" style="background:#ff9500">C</span>Calm</span><span class="app"><span class="i" style="background:#007aff">S</span>Safari</span></div></div>
+        <article class="card" id="top-card">
+          <div class="who"><span><b>@maya</b> · iPhone</span><span>Example</span></div>
+          <div class="glass-dock"><a class="app" href="#"><span class="i" style="background:#34c759">M</span>Messages</a><a class="app" href="#"><span class="i" style="background:#1db954">S</span>Spotify</a><a class="app" href="#"><span class="i" style="background:#e1306c">I</span>Instagram</a><a class="app" href="#"><span class="i" style="background:#f5c400;color:#111">N</span>Notes</a></div>
+          <div class="verdict"><span class="n">8.4</span><span>Suspiciously well adjusted.</span></div>
+          <div class="rate"><button type="button">Mid 😐</button><button type="button">Roast 💀</button><button type="button" class="yes">Love 🔥</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="sec-head"><h2 id="how-h">Ten seconds, <em>no cropping.</em></h2><p>We grab the dock, name every app and throw the rest of your screen away.</p></div>
+      <ol class="how">
+        <li><span class="k">1</span><h3>iPhone: one tap</h3><p>Add our Shortcut once. It jumps to your home screen, captures the dock and sends it. Double-tap the back of your phone to run it again.</p></li>
+        <li><span class="k">2</span><h3>Android: one share</h3><p>Install the site, take a screenshot, then Share → App Dock. Done.</p></li>
+        <li><span class="k">3</span><h3>Confirm and post</h3><p>Every icon is matched to its app. Tap “Looks right” or fix one. Only the dock is kept.</p></li>
+      </ol>
+    </section>
+
+    <section id="feed" aria-labelledby="feed-h">
+      <div class="sec-head"><h2 id="feed-h">Tonight’s <em>feed.</em></h2><a class="btn" href="#">Open the feed</a></div>
+      <div class="rail" role="region" aria-label="Example docks" tabindex="0">
+        <article><div class="who"><span><b>@jonah</b> · Pixel</span><span>2h</span></div>
+          <div class="glass-dock"><a class="app" href="#"><span class="i" style="background:#4285f4">C</span>Chrome</a><a class="app" href="#"><span class="i" style="background:#5865f2">D</span>Discord</a><a class="app" href="#"><span class="i" style="background:#ff4500">R</span>Reddit</a><a class="app" href="#"><span class="i" style="background:#0f9d58">S</span>Sheets</a></div>
+          <div class="verdict"><span class="n">6.1</span><span>Chronically online, organised.</span></div>
+          <p class="bubble">Sheets in the dock is a cry for help.<small>Top roast · 203 votes</small></p>
+          <div class="reacts"><button aria-pressed="false">🔥 88</button><button aria-pressed="true">💀 203</button><button aria-pressed="false">🤓 41</button></div></article>
+        <article><div class="who"><span><b>@priya</b> · iPhone</span><span>5h</span></div>
+          <div class="glass-dock"><a class="app" href="#"><span class="i" style="background:#25d366">W</span>WhatsApp</a><a class="app" href="#"><span class="i" style="background:#111">T</span>TikTok</a><a class="app" href="#"><span class="i" style="background:#ff9500">C</span>Calm</a><a class="app" href="#"><span class="i" style="background:#007aff">S</span>Safari</a></div>
+          <div class="verdict"><span class="n">7.8</span><span>Doomscrolls, then breathes.</span></div>
+          <p class="bubble">TikTok and Calm side by side. Balance.<small>Top roast · 97 votes</small></p>
+          <div class="reacts"><button aria-pressed="false">🔥 150</button><button aria-pressed="false">💀 97</button><button aria-pressed="false">🧘 64</button></div></article>
+        <article><div class="who"><span><b>@sam</b> · Galaxy</span><span>1d</span></div>
+          <div class="glass-dock"><a class="app" href="#"><span class="i" style="background:#0078d4">O</span>Outlook</a><a class="app" href="#"><span class="i" style="background:#4a154b">S</span>Slack</a><a class="app" href="#"><span class="i" style="background:#0a66c2">L</span>LinkedIn</a><a class="app" href="#"><span class="i" style="background:#6264a7">T</span>Teams</a></div>
+          <div class="verdict"><span class="n">2.3</span><span>This phone wears a lanyard.</span></div>
+          <p class="bubble">Does your phone also own a blazer?<small>Top roast · 611 votes</small></p>
+          <div class="reacts"><button aria-pressed="false">💀 611</button><button aria-pressed="false">😭 230</button><button aria-pressed="false">💼 99</button></div></article>
+      </div>
+    </section>
+
+    <section id="battle" aria-labelledby="battle-h">
+      <div class="battle">
+        <h2 id="battle-h">Dock <em>battle.</em></h2>
+        <p style="color:var(--ink-2);margin-top:12px">Tap the better dock. Winners climb the weekly ranking.</p>
+        <div class="vs">
+          <button class="side" data-pick="@maya" aria-label="Pick @maya's dock"><div class="glass-dock"><span class="app"><span class="i" style="background:#34c759">M</span>Messages</span><span class="app"><span class="i" style="background:#1db954">S</span>Spotify</span><span class="app"><span class="i" style="background:#e1306c">I</span>Instagram</span><span class="app"><span class="i" style="background:#f5c400;color:#111">N</span>Notes</span></div><p class="who">@maya</p></button>
+          <span class="or" aria-hidden="true">or</span>
+          <button class="side" data-pick="@priya" aria-label="Pick @priya's dock"><div class="glass-dock"><span class="app"><span class="i" style="background:#25d366">W</span>WhatsApp</span><span class="app"><span class="i" style="background:#111">T</span>TikTok</span><span class="app"><span class="i" style="background:#ff9500">C</span>Calm</span><span class="app"><span class="i" style="background:#007aff">S</span>Safari</span></div><p class="who">@priya</p></button>
+        </div>
+        <p class="out" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="roast" aria-label="Rankings, roast mode and privacy">
+      <div class="split">
+        <div class="panel"><h3>This week’s best docks</h3><ol class="lb"><li><span class="n">1</span><span>@maya</span><span class="p">8.4</span></li><li><span class="n">2</span><span>@priya</span><span class="p">7.8</span></li><li><span class="n">3</span><span>@jonah</span><span class="p">6.1</span></li></ol><p style="margin-top:12px;font-size:13px;color:var(--ink-3)">Example rankings for this preview.</p></div>
+        <div class="panel"><h3>Roast mode</h3><p>The feed sorts by the funniest comments. Vote roasts up; the best one gets pinned to the dock.</p><h3 style="margin-top:28px">Your screen stays yours</h3><ul><li>Only the dock is kept; the rest is deleted.</li><li>No wallpaper, no notifications.</li><li>Every app links to its store page.</li></ul></div>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-h">
+      <h2 id="cta-h">Your thumb has <em>opinions.</em><br>So does everyone else.</h2>
+      <div class="btns"><a class="btn btn--glow" href="#how">Post your dock</a><a class="btn" href="#feed">Start rating</a></div>
+    </section>
+  </main>
+  <footer><span>What’s on your App Dock? · Concept preview</span><nav aria-label="Footer"><a href="#">Privacy</a><a href="#">Rules</a><a href="#">Report a dock</a></nav></footer>
+</div>
+<script>
+document.querySelectorAll('.reacts button').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); const [e, n] = b.textContent.split(' '); b.textContent = `${e} ${+n + (on ? 1 : -1)}`; }));
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => { document.querySelector('.battle .out').textContent = `You picked ${b.dataset.pick}. Next battle loads here.`; }));
+document.querySelectorAll('.rate button').forEach(b => b.addEventListener('click', () => { const c = document.getElementById('top-card'); c.style.transform = `translateX(${b.classList.contains('yes') ? 120 : -120}%) rotate(${b.classList.contains('yes') ? 14 : -14}deg)`; c.style.opacity = 0; setTimeout(() => { c.style.transition = 'none'; c.style.transform = ''; c.style.opacity = 1; requestAnimationFrame(() => c.style.transition = ''); }, 700); }));
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Cloudflare Pages project for What's on your App Dock?
+# Static site: site/. API: functions/api/[[route]].js on D1.
+name = "app-dock"
+pages_build_output_dir = "site"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "app-dock"
+database_id = "3e6ebe5e-dfbc-4c28-90a8-f87c19d8b8e6"
+
+# Settings (Pages > Settings > Variables and secrets):
+#   GOOGLE_CLIENT_ID   your Google OAuth web client id (needed for posting; rating works without it)
+#   MOD_KEY            secret: lets /api/mod?key=... list and hide reported docks

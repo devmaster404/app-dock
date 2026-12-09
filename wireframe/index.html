@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>App Dock wireframe</title>
+<style>
+:root { --bg: #f2f2f0; --paper: #fff; --g1: #e6e6e3; --g2: #d0d0cc; --g3: #9a9a95; --ink: #1b1b1a; --ink2: #55554f; --blue: #2f5bea; --tag-nav: #dfe7ff; --tag-hero: #ffe6d6; --tag-layout: #e3f4e6; --tag-proof: #f6e9ff; --tag-cta: #fff4c7; --tag-foot: #eaeaea; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 15px/1.5 system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+.bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 16px; background: var(--ink); color: #fff; }
+.bar b { margin-right: auto; }
+.bar button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #555; background: transparent; color: #fff; cursor: pointer; font: inherit; }
+.bar button[aria-pressed="true"], .bar button[aria-selected="true"] { background: #fff; color: var(--ink); }
+.bar .sep { width: 1px; height: 24px; background: #555; margin: 0 6px; }
+[role=tabpanel] { padding: 24px 16px 64px; }
+[hidden] { display: none !important; }
+h1 { font-size: 28px; margin-bottom: 8px; } h2 { font-size: 20px; margin: 24px 0 8px; } h3 { font-size: 16px; }
+.muted { color: var(--ink2); }
+.box { background: var(--paper); border: 1px solid var(--g2); border-radius: 10px; padding: 16px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+table { border-collapse: collapse; width: 100%; background: var(--paper); } td, th { border: 1px solid var(--g2); padding: 8px; text-align: left; vertical-align: top; }
+/* sitemap */
+.map { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+.card h3 { display: flex; justify-content: space-between; gap: 8px; }
+.card h3 small { font-weight: 500; color: var(--ink2); }
+.card ol { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 6px; }
+.card li button { width: 100%; text-align: left; border: 0; border-left: 4px solid var(--g3); background: var(--g1); padding: 6px 8px; border-radius: 4px; cursor: pointer; font: inherit; }
+.card li button small { display: block; color: var(--ink2); }
+.t-nav { border-color: #6b8cff !important; } .t-hero { border-color: #ff9a5c !important; } .t-layout { border-color: #4caf6a !important; } .t-proof { border-color: #a66bff !important; } .t-cta { border-color: #e0b400 !important; } .t-foot { border-color: #999 !important; }
+.goal { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--tag-cta); }
+/* wireframe canvas */
+.canvas { overflow-x: auto; margin-inline: auto; background: var(--paper); border: 1px solid var(--g2); }
+.canvas.desktop { width: 1280px; max-width: 100%; } .canvas:not(.mobile) .show-m { display: none !important; } .canvas.mobile { width: 390px; max-width: 100%; }
+.blk { position: relative; padding: 40px 32px; border-bottom: 1px dashed var(--g2); scroll-margin-top: 70px; }
+.mobile .blk { padding: 28px 16px; }
+.lbl { position: absolute; top: 6px; left: 8px; font: 600 11px/1 ui-monospace, monospace; padding: 4px 6px; border-radius: 4px; background: var(--g1); color: var(--ink2); }
+.blk.flash { outline: 3px solid var(--blue); outline-offset: -3px; }
+.row { display: flex; gap: 24px; align-items: center; }
+.mobile .row { flex-direction: column; align-items: stretch; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mobile .grid3 { grid-template-columns: 1fr; }
+.hide-m { } .mobile .hide-m { display: none !important; } .show-m { display: none; } .mobile .show-m { display: block; }
+.wf-h1 { font: 600 clamp(28px, 4vw, 54px)/1.05 Georgia, serif; } .mobile .wf-h1 { font-size: 34px; }
+.wf-h2 { font: 600 30px/1.1 Georgia, serif; } .mobile .wf-h2 { font-size: 26px; }
+.wf-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: #fff; font: 600 14px system-ui; cursor: pointer; }
+.wf-btn.ghost { background: #fff; color: var(--ink); }
+.frame { border: 2px solid var(--ink); padding: 14px; background: #fff; position: relative; }
+.icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.ic { display: grid; justify-items: center; gap: 4px; font-size: 11px; color: var(--ink2); }
+.ic span { width: 100%; max-width: 56px; aspect-ratio: 1; border-radius: 22%; background: var(--g2); display: grid; place-items: center; font-size: 9px; color: var(--ink2); text-align: center; }
+.wl { margin-top: 10px; font-size: 13px; color: var(--ink2); } .wl i { display: block; font: italic 600 17px Georgia, serif; color: var(--ink); }
+.pin { position: absolute; right: -10px; bottom: -22px; transform: rotate(4deg); background: #fff; border: 1px solid var(--g3); padding: 6px 10px; font: italic 13px Georgia, serif; max-width: 200px; }
+.mobile .pin { right: 6px; } .frame:has(.pin) { margin-bottom: 26px; }
+.quick { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; } .quick b { border: 1px solid var(--g3); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 500; }
+.ph { background: var(--g1); border: 1px dashed var(--g3); padding: 10px; font-size: 12px; color: var(--ink2); }
+.vbar { height: 12px; background: var(--g1); border-radius: 999px; overflow: hidden; margin-top: 12px; } .vbar i { display: block; height: 100%; width: 64%; background: var(--g3); }
+.rank li { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--g1); list-style: none; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.nav .links { display: flex; gap: 16px; }
+.mobile .nav .links { display: none; }
+.menu-b { display: none; } .mobile .menu-b { display: inline-flex; }
+/* overlay */
+dialog { border: 0; border-radius: 14px; padding: 0; width: min(520px, 100% - 24px); }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+.dlg { padding: 20px; } .dlg .steps { display: flex; gap: 6px; margin: 8px 0 16px; } .dlg .steps i { flex: 1; height: 4px; background: var(--g1); border-radius: 2px; } .dlg .steps i.on { background: var(--ink); }
+.dlg .act { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; }
+.conf li { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--g1); list-style: none; }
+.conf .ic span { max-width: 44px; }
+.chip { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: var(--g1); }
+.friend { margin-bottom: 14px; }
+.mobile #w-hero .row { display: flex; flex-direction: column; }
+.mobile #w-hero .hero-dock { order: -1; padding: 10px !important; }
+.quick.big b { padding: 10px 14px; font-size: 14px; }
+.vs-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; }
+.vs-row .vs { font: italic 600 30px Georgia, serif; text-align: center; }
+.vbar { height: 8px; background: var(--g1); border-radius: 4px; margin-top: 14px; overflow: hidden; } .vbar i { display: block; height: 100%; width: 64%; background: #999; }
+.mobile .vs-row { gap: 6px; } .mobile .vs-row .frame { padding: 8px; } .mobile .vs-row .icons { grid-template-columns: repeat(2, 1fr); gap: 6px; } .mobile .vs-row .vs { font-size: 20px; } .mobile .vs-row .wl i { font-size: 13px; }
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+.mobile .steps3 { grid-template-columns: repeat(3, 78%); overflow-x: auto; scroll-snap-type: x mandatory; }
+.mobile .steps3 > * { scroll-snap-align: start; }
+.pull { font: italic 600 20px/1.25 Georgia, serif; margin-bottom: 12px; }
+#menu-d .dlg a { display: block; padding: 12px 0; border-bottom: 1px solid var(--g1); color: inherit; text-decoration: none; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="bar" role="tablist" aria-label="Wireframe tool">
+  <b>What’s on your App Dock? · Wireframe v1</b>
+  <button role="tab" aria-selected="false" aria-controls="t-brief" id="tb-brief">Brief</button>
+  <button role="tab" aria-selected="false" aria-controls="t-map" id="tb-map">Sitemap</button>
+  <button role="tab" aria-selected="true" aria-controls="t-wf" id="tb-wf">Wireframe</button>
+  <span class="sep" aria-hidden="true"></span>
+  <button id="v-d" aria-pressed="true">Desktop</button><button id="v-m" aria-pressed="false">Mobile</button>
+</div>
+
+<section role="tabpanel" id="t-brief" aria-labelledby="tb-brief" hidden>
+  <h1>Brief</h1><p class="muted">From the interview and research, 26 Nov 2026. Full detail in PLAN.md, CAPTURE.md, DESIGN.md and copy.md.</p>
+  <div class="cols" style="margin-top:16px">
+    <div class="box"><h3>The site</h3><p>People post their phone’s dock; the internet rates, reviews, roasts and battles it, and they do the same back.</p></div>
+    <div class="box"><h3>Primary goal</h3><p>Post a dock (one tap on iPhone, one share on Android). <b>Second goal:</b> judge other docks: feed, battles, roasts.</p></div>
+    <div class="box"><h3>Audience</h3><p>Everyone. Arrives on a phone from a friend’s share card.</p></div>
+    <div class="box"><h3>Look</h3><p>Gallery Wall: docks hung like art, deadpan wall labels, warm wall, red dot accent.</p></div>
+  </div>
+  <h2>Decisions</h2>
+  <table><tr><th>Topic</th><th>Decision</th></tr>
+    <tr><td>Phones</td><td>iPhone and Android at launch</td></tr><tr><td>Rating</td><td>Feed with reviews, battles, roast mode; quick Mid / Roast / Love and a 1–10 score</td></tr>
+    <tr><td>Tone</td><td>Anything goes; legal minimum (no doxxing, threats or illegal images), report and takedown</td></tr><tr><td>Accounts</td><td>Rate freely; sign in to post</td></tr>
+    <tr><td>Icons</td><td>Real icon pictures cut from the user’s screenshot, with the app name in text under each</td></tr><tr><td>Goal</td><td>Go viral, free</td></tr></table>
+  <h2>Still open</h2>
+  <table><tr><td>Dark mode at launch?</td><td>Default: light only</td></tr><tr><td>Who titles a dock?</td><td>Default: the poster, with an automatic suggestion</td></tr><tr><td>Domain</td><td>To check</td></tr><tr><td>Real iPhone Shortcut test</td><td>Before launch</td></tr></table>
+</section>
+
+<section role="tabpanel" id="t-map" aria-labelledby="tb-map" hidden>
+  <h1>Sitemap</h1><p class="muted">Home is one scrolling page. The post flow, menu and sign-in are overlays. Feed, Battles, Rankings and each Dock get their own page so they can be shared. Click a section to jump to it in the wireframe.</p>
+  <div class="map" style="margin-top:16px">
+    <div class="box card"><h3>Home <span class="goal">Primary: Post</span></h3><ol>
+      <li><button class="t-nav" data-go="w-nav">Navbar<small>Wordmark, Feed, Battles, Rankings, Post</small></button></li>
+      <li><button class="t-hero" data-go="w-hero">Header: hero<small>Name, self-portrait line, one big hung dock. Purpose: understand in 5s</small></button></li>
+      <li><button class="t-layout" data-go="w-how">Layout: how it works<small>iPhone, Android, “we name the apps”. Purpose: remove upload fear</small></button></li>
+      <li><button class="t-proof" data-go="w-feed">Feed preview<small>3 framed docks with roasts. Purpose: show the fun</small></button></li>
+      <li><button class="t-proof" data-go="w-battle">Battle<small>Two docks, vote bar. Purpose: first action with no sign-in</small></button></li>
+      <li><button class="t-layout" data-go="w-rank">Rankings<small>Top 3 this week</small></button></li>
+      <li><button class="t-layout" data-go="w-roast">Roast mode + privacy<small>Purpose: trust before posting</small></button></li>
+      <li><button class="t-cta" data-go="w-cta">CTA<small>Post or judge</small></button></li>
+      <li><button class="t-foot" data-go="w-foot">Footer<small>Privacy, Rules, Report</small></button></li></ol></div>
+    <div class="box card"><h3>Post flow <small>overlay</small></h3><ol>
+      <li><button class="t-hero" data-dlg="post-d">1 Choose phone<small>iPhone Shortcut, Android share, upload</small></button></li>
+      <li><button class="t-layout" data-dlg="post-d">2 Reading your dock<small>Find, cut out, name</small></button></li>
+      <li><button class="t-proof" data-dlg="post-d">3 Is this your dock?<small>Real icons with names; fix low-confidence ones</small></button></li>
+      <li><button class="t-cta" data-dlg="post-d">4 Title, then Hang it<small>Then rate 5 to unlock your score</small></button></li></ol></div>
+    <div class="box card"><h3>Feed <small>page</small></h3><ol><li><button class="t-nav">Filters: New, Top, Roast mode<small></small></button></li><li><button class="t-proof">Frame list with quick rate<small>Infinite, one column on phone</small></button></li></ol></div>
+    <div class="box card"><h3>Battles <small>page</small></h3><ol><li><button class="t-proof">Pair, vote bar, next<small>Second goal: judge</small></button></li></ol></div>
+    <div class="box card"><h3>Dock page <small>shareable</small></h3><ol><li><button class="t-hero">Frame + wall label<small>Real icons, names, store links</small></button></li><li><button class="t-proof">Your verdict<small>Score, percentile, top reaction</small></button></li><li><button class="t-layout">Reviews<small>Funniest / Newest; report</small></button></li><li><button class="t-cta">Share card<small></small></button></li></ol></div>
+    <div class="box card"><h3>Global overlays</h3><ol><li><button class="t-nav" data-dlg="menu-d">Phone menu<small></small></button></li><li><button class="t-nav">Sign in (Google, Apple)<small>Only when posting</small></button></li><li><button class="t-foot">Report a dock<small></small></button></li></ol></div>
+  </div>
+</section>
+
+<section role="tabpanel" id="t-wf" aria-labelledby="tb-wf">
+  <div class="canvas desktop" id="canvas">
+    <div class="blk" id="w-nav"><span class="lbl">Navbar</span>
+      <div class="nav"><b style="font:italic 600 20px Georgia,serif">App Dock?</b><div class="links"><span>Feed</span><span>Battles</span><span>Rankings</span></div><span style="display:flex;gap:8px"><button class="wf-btn" data-dlg="post-d">Post your dock</button><button class="wf-btn ghost menu-b" data-dlg="menu-d" aria-label="Menu">☰</button></span></div></div>
+
+    <div class="blk" id="w-hero"><span class="lbl">Header / Hero</span>
+      <p class="ph friend">Friend-link variant: “@sam sent you their dock. Rate it, then show yours.”</p>
+      <div class="row"><div style="flex:1.1"><p class="wf-h1">What’s on your App Dock?</p><p class="wf-h1" style="font-style:italic;font-weight:400;margin-top:6px">Your dock is a self‑portrait.</p>
+        <p class="muted hide-m" style="margin-top:14px;max-width:40ch">Four apps, hung on the wall for the internet to judge. Post yours, then critique everyone else’s.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="wf-btn" data-dlg="post-d">Post your dock</button><button class="wf-btn ghost hide-m">Visit the gallery</button></div>
+        <p class="muted" style="font-size:13px;margin-top:10px">One tap on iPhone. One share on Android.</p></div>
+        <div class="hero-dock" style="flex:.9;padding:16px;background:var(--g1)"><div class="frame"><div class="icons"><div class="ic"><span>icon from screenshot</span>Outlook</div><div class="ic"><span>icon from screenshot</span>Slack</div><div class="ic"><span>icon from screenshot</span>LinkedIn</div><div class="ic"><span>icon from screenshot</span>Teams</div></div>
+          <p class="wl"><i>Study in Lanyard</i>@sam · Galaxy · ● 2.3 / 10</p><div class="quick big"><b>Mid 😐</b><b>Roast 💀</b><b>Love 🔥</b></div><span class="pin">“Does your phone also own a blazer?”</span></div></div></div></div>
+
+    <div class="blk" id="w-battle"><span class="lbl">Battle (no sign-in needed)</span>
+      <p class="wf-h2">Two docks. One wall.</p><p class="muted">Tap the better dock. Every pick moves this week’s rankings.</p>
+      <div class="vs-row" style="margin-top:16px"><div class="frame"><div class="icons"><div class="ic"><span>icon</span>Messages</div><div class="ic"><span>icon</span>Spotify</div><div class="ic"><span>icon</span>Instagram</div><div class="ic"><span>icon</span>Notes</div></div><p class="wl"><i>Well Adjusted</i></p></div><b class="vs">vs.</b><div class="frame"><div class="icons"><div class="ic"><span>icon</span>X</div><div class="ic"><span>icon</span>Strava</div><div class="ic"><span>icon</span>Maps</div><div class="ic"><span>icon</span>Music</div></div><p class="wl"><i>Will Mention the Marathon</i></p></div></div>
+      <div class="vbar" aria-hidden="true"><i></i></div><p class="muted" style="font-size:13px;margin-top:6px">After a tap: winner gets a red dot and confetti. “You sided with 64% of the gallery.” Next pair →</p></div>
+
+    <div class="blk" id="w-how"><span class="lbl">Layout / How it works (3 small steps)</span>
+      <p class="wf-h2">Submit your work.</p>
+      <div class="steps3"><div class="box"><small class="muted">IPHONE</small><h3>One tap</h3><p class="muted">Add our Shortcut once; double‑tap the back of your phone after.</p></div>
+        <div class="box"><small class="muted">ANDROID</small><h3>One share</h3><p class="muted">Screenshot, then Share → App Dock.</p></div>
+        <div class="box"><small class="muted">WE NAME THE APPS</small><h3>Real icons, named</h3><p class="muted">[icon] Spotify ✓ · [icon] Is this Notes?</p></div></div>
+      <p class="muted" style="font-size:13px;margin-top:12px">🔒 Only the dock is hung. The rest of your screenshot is deleted; wallpaper and notifications are never kept.</p></div>
+
+    <div class="blk" id="w-feed"><span class="lbl">Feed preview (roasts as pull-quotes)</span>
+      <div class="nav"><p class="wf-h2">The critics are in.</p><button class="wf-btn ghost hide-m">Enter the feed</button></div>
+      <div class="grid3" style="margin-top:18px">
+        <div class="frame"><p class="pull">“Sheets in the dock is a cry for help.”</p><div class="icons"><div class="ic"><span>icon</span>Chrome</div><div class="ic"><span>icon</span>Discord</div><div class="ic"><span>icon</span>Reddit</div><div class="ic"><span>icon</span>Sheets</div></div><p class="wl"><i>Chronically Online, Organised</i>@jonah · ● 6.1</p><div class="quick big"><b>Mid 😐</b><b>Roast 💀</b><b>Love 🔥</b></div></div>
+        <div class="frame"><p class="pull">“The Phone app. In 2026. Respect.”</p><div class="icons"><div class="ic"><span>icon</span>Facebook</div><div class="ic"><span>icon</span>Snapchat</div><div class="ic"><span>icon</span>YouTube</div><div class="ic"><span>icon</span>Phone</div></div><p class="wl"><i>Family Group Chat Admin</i>@dee · ● 5.5</p><div class="quick big"><b>Mid 😐</b><b>Roast 💀</b><b>Love 🔥</b></div></div>
+        <div class="frame hide-m"><p class="pull">“Strava in the dock means you’ve told us already.”</p><div class="icons"><div class="ic"><span>icon</span>X</div><div class="ic"><span>icon</span>Strava</div><div class="ic"><span>icon</span>Maps</div><div class="ic"><span>icon</span>Music</div></div><p class="wl"><i>Will Mention the Marathon</i>@leo · ● 7.2</p><div class="quick big"><b>Mid 😐</b><b>Roast 💀</b><b>Love 🔥</b></div></div></div>
+      <button class="wf-btn ghost show-m" style="margin-top:14px;width:100%">Enter the feed</button></div>
+
+    <div class="blk" id="w-rank"><span class="lbl">This week: leaderboard + roast mode</span>
+      <p class="wf-h2">This week’s collection.</p>
+      <div class="row" style="align-items:start;margin-top:12px"><div class="frame" style="flex:1"><small class="muted">NO. 1 THIS WEEK</small><div class="icons" style="margin-top:8px"><div class="ic"><span>icon</span>Messages</div><div class="ic"><span>icon</span>Spotify</div><div class="ic"><span>icon</span>Instagram</div><div class="ic"><span>icon</span>Notes</div></div><p class="wl"><i>Well Adjusted</i>@maya · ● 8.4</p></div>
+        <div style="flex:1"><ol style="padding:0" class="rank"><li><b>02</b><span><i>Doomscroll, Then Breathe</i> @priya</span><b>7.8</b></li><li><b>03</b><span><i>Will Mention the Marathon</i> @leo</span><b>7.2</b></li><li><b>💀</b><span>Most roasted: <i>Study in Lanyard</i> @sam</span><b>611</b></li></ol>
+          <p class="muted" style="font-size:13px;margin-top:10px">Roast mode: sort the feed by the funniest reviews. [Turn on roast mode]</p></div></div></div>
+
+    <div class="blk" id="w-cta" style="text-align:center"><span class="lbl">CTA</span><p class="wf-h1">The gallery is open.</p><p class="muted" style="margin-top:8px">Share card preview: your dock, its title and score, ready for stories.</p><div class="ph" style="max-width:160px;margin:12px auto 0;aspect-ratio:9/16;display:grid;place-items:center">Share card 9:16</div><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="wf-btn" data-dlg="post-d">Post your dock</button><button class="wf-btn ghost">Start judging</button></div></div>
+    <div class="blk" id="w-foot" style="border-bottom:0"><span class="lbl">Footer</span><div class="nav" style="flex-wrap:wrap"><span class="muted">What’s on your App Dock?</span><span class="muted">Privacy · Rules · Report a dock</span></div></div>
+  </div>
+</section>
+
+<dialog id="post-d" aria-labelledby="pd-h"><div class="dlg">
+  <h2 id="pd-h" style="margin:0">Post your dock</h2><div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div data-step="1"><p class="muted">Which phone?</p><div style="display:grid;gap:8px;margin-top:10px"><button class="wf-btn ghost">iPhone: Add the Shortcut</button><button class="wf-btn ghost">Android: Share a screenshot</button><button class="wf-btn ghost">Upload a screenshot</button></div></div>
+  <div data-step="2" hidden><p class="wf-h2" style="font-size:22px">Reading your dock…</p><ul class="muted" style="margin-top:10px"><li>Finding your dock ✓</li><li>Cutting out the icons ✓</li><li>Naming the apps…</li></ul></div>
+  <div data-step="3" hidden><p class="wf-h2" style="font-size:22px">Is this your dock?</p><ul class="conf" style="padding:0;margin-top:8px"><li><span class="ic"><span>icon</span></span>Messages<span class="chip">✓</span></li><li><span class="ic"><span>icon</span></span>Spotify<span class="chip">✓</span></li><li><span class="ic"><span>icon</span></span>Instagram<span class="chip">✓</span></li><li><span class="ic"><span>icon</span></span>Is this Notes?<span class="chip">3 guesses · search</span></li></ul></div>
+  <div data-step="4" hidden><p class="wf-h2" style="font-size:22px">Title your work</p><p class="ph" style="margin-top:8px">Text field · suggestion: <i>Well Adjusted</i></p><p class="muted" style="margin-top:10px">After hanging: “Hung. Rate five others to see your score.” [Start judging] [Share your dock]</p></div>
+  <div data-step="5" hidden><p class="wf-h2" style="font-size:22px">Hung.</p><p class="muted">Your dock is on the wall. Rate five others to see your score.</p><div class="vbar" style="margin-top:10px"><i style="width:0%"></i></div><p class="muted" style="font-size:13px">0 of 5 rated</p><div class="ph" style="margin-top:12px;aspect-ratio:9/16;max-width:180px;display:grid;place-items:center">Share card preview</div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="wf-btn">Start judging</button><button class="wf-btn ghost">Share your dock</button></div></div>
+  <div class="act"><button class="wf-btn ghost" id="pd-x">Close</button><button class="wf-btn" id="pd-next">Next</button></div>
+</div></dialog>
+<dialog id="menu-d" aria-label="Menu"><div class="dlg"><a href="#w-feed">Feed</a><a href="#w-battle">Battles</a><a href="#w-rank">Rankings</a><a href="#" data-dlg="post-d">Post your dock</a><div class="act"><button class="wf-btn ghost" data-close>Close</button></div></div></dialog>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const tab = id => { $$('[role=tab]').forEach(t => t.setAttribute('aria-selected', t.id === id)); $$('[role=tabpanel]').forEach(p => p.hidden = p.id !== $('#' + id).getAttribute('aria-controls')); };
+$$('[role=tab]').forEach(t => t.addEventListener('click', () => tab(t.id)));
+const view = m => { $('#canvas').className = 'canvas ' + m; $('#v-d').setAttribute('aria-pressed', m === 'desktop'); $('#v-m').setAttribute('aria-pressed', m === 'mobile'); };
+$('#v-d').onclick = () => view('desktop'); $('#v-m').onclick = () => view('mobile');
+$$('[data-go]').forEach(b => b.addEventListener('click', () => { tab('tb-wf'); const el = document.getElementById(b.dataset.go); el.scrollIntoView({ behavior: 'smooth' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400); }));
+let step = 1; const show = () => { $$('#post-d [data-step]').forEach(s => s.hidden = +s.dataset.step !== step); $$('#post-d .steps i').forEach((i, k) => i.classList.toggle('on', k < step)); $('#pd-next').textContent = step === 4 ? 'Hang it' : step === 5 ? 'Done' : 'Next'; };
+document.addEventListener('click', e => { const o = e.target.closest('[data-dlg]'); if (o) { e.preventDefault(); $$('dialog[open]').forEach(d => d.close()); if (o.dataset.dlg === 'post-d') { step = 1; show(); } $('#' + o.dataset.dlg).showModal(); } if (e.target.closest('[data-close]')) e.target.closest('dialog').close(); });
+$('#pd-next').onclick = () => { if (step < 5) { step++; show(); } else $('#post-d').close(); };
+$('#pd-x').onclick = () => $('#post-d').close();
+$$('#menu-d a[href^="#w"]').forEach(a => a.addEventListener('click', () => $('#menu-d').close()));
+</script>
+</body>
+</html>
